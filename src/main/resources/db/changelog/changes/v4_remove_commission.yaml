@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: v4-remove-commission
+      author: yaatraa
+      changes:
+        - delete:
+            tableName: platform_config
+            where: config_key = 'commission_percent'

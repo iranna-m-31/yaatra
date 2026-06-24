@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/jsonapi-openapi-spring
+          path: jsonapi-openapi-spring
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Publish jsonapi libraries to mavenLocal
+        run: (cd jsonapi-openapi-spring && ./gradlew -PpublishOnly=true publishLibrariesToMavenLocal)
+      - name: Unit and integration tests
+        run: ./gradlew clean test
+        env:
+          MODE: test
+      - name: Print coverage
+        run: ./gradlew printCoverage
+        env:
+          MODE: test
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/jsonapi-openapi-spring
+          path: jsonapi-openapi-spring
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - name: Publish jsonapi libraries to mavenLocal
+        run: (cd jsonapi-openapi-spring && ./gradlew -PpublishOnly=true publishLibrariesToMavenLocal)
+      - name: Start infrastructure
+        run: docker compose --profile docker-db up -d postgres redis restate
+      - name: Wait for Postgres
+        run: |
+          for i in $(seq 1 30); do
+            docker compose exec -T postgres pg_isready -U yaatraa -d yaatraa && exit 0
+            sleep 2
+          done
+          exit 1
+      - name: Install Playwright browsers
+        working-directory: e2e
+        run: pnpm install && pnpm exec playwright install chromium --with-deps
+      - name: Run E2E suite
+        run: ./gradlew e2e
+        env:
+          MODE: local
+          CI: true
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_NAME: yaatraa
+          DB_USER: yaatraa
+          DB_PASSWORD: yaatraa
+          BASE_URL: http://localhost:8088
+          SERVER_PORT: 8088
+          REDIS_HOST: localhost
+          RESTATE_SERVER_URL: http://localhost:9070
+          JWT_SECRET: yaatraa-ci-e2e-secret-key-minimum-32-characters

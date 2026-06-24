@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/v1_schema.yaml
+  - include:
+      file: db/changelog/changes/v2_seed_data.yaml
+  - include:
+      file: db/changelog/changes/v3_e2e_seed_providers.yaml
+  - include:
+      file: db/changelog/changes/v4_remove_commission.yaml
+  - include:
+      file: db/changelog/changes/v5_regions_and_states.yaml
+  - include:
+      file: db/changelog/changes/v6_provider_media.yaml
+  - include:
+      file: db/changelog/changes/v7_places_tickets.yaml
+  - include:
+      file: db/changelog/changes/v8_provider_ratings.yaml
+  - include:
+      file: db/changelog/changes/v9_south_india_places.yaml
+  - include:
+      file: db/changelog/changes/v10_regions_status_providers.yaml

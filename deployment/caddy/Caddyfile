@@ -1,0 +1,6 @@
+# Caddy reverse proxy for production profile.
+# Set PUBLIC_DOMAIN in .env (e.g. yaatraa.203.0.113.10.sslip.io or your-domain.com).
+{$PUBLIC_DOMAIN:localhost} {
+	encode gzip
+	reverse_proxy yaatraa:8080
+}

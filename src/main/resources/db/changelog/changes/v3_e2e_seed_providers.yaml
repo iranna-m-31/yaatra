@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: v3-e2e-pending-providers
+      author: yaatraa
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO service_providers (id, user_id, business_name, category, region, latitude, longitude, service_radius_km, kyc_status, base_price, capacity, active) VALUES
+              ('prov-coorg-trans-02', NULL, 'Coorg Shuttle Express', 'TRANSPORT', 'Coorg', 12.4150, 75.7450, 45, 'PENDING', 1600, 6, true),
+              ('prov-coorg-stay-pending', NULL, 'Coorg Valley Retreat', 'STAY', 'Coorg', 12.4220, 75.7380, 18, 'PENDING', 2700, 10, true)
+              ON CONFLICT (id) DO NOTHING;

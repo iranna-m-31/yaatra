@@ -1,0 +1,55 @@
+databaseChangeLog:
+  - changeSet:
+      id: v10-regions-status
+      author: yaatraa
+      changes:
+        - addColumn:
+            tableName: regions
+            columns:
+              - column:
+                  name: status
+                  type: varchar(16)
+                  defaultValue: LIVE
+                  constraints:
+                    nullable: false
+        - sql:
+            sql: |
+              UPDATE regions SET status = 'LIVE'
+              WHERE name IN ('Coorg', 'Ooty', 'Hampi');
+  - changeSet:
+      id: v10-provider-onboarding-step
+      author: yaatraa
+      changes:
+        - addColumn:
+            tableName: service_providers
+            columns:
+              - column:
+                  name: onboarding_step
+                  type: int
+                  defaultValueNumeric: 0
+  - changeSet:
+      id: v10-seed-expanded-region-providers
+      author: yaatraa
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO service_providers (id, user_id, business_name, category, region, latitude, longitude, service_radius_km, kyc_status, base_price, capacity, active) VALUES
+              ('prov-mysuru-stay-01', 'seed-user-10', 'Mysuru Royal Retreat', 'STAY', 'Mysuru', 12.2958, 76.6394, 20, 'APPROVED', 2400, 14, true),
+              ('prov-mysuru-trans-01', 'seed-user-11', 'Mysuru City Cabs', 'TRANSPORT', 'Mysuru', 12.2980, 76.6420, 40, 'APPROVED', 1400, 6, true),
+              ('prov-gokarna-stay-01', 'seed-user-12', 'Gokarna Beach Homestay', 'STAY', 'Gokarna', 14.5470, 74.3188, 15, 'APPROVED', 2200, 10, true),
+              ('prov-gokarna-trans-01', 'seed-user-13', 'Coastal Gokarna Rides', 'TRANSPORT', 'Gokarna', 14.5450, 74.3200, 35, 'APPROVED', 1600, 5, true),
+              ('prov-kodaikanal-stay-01', 'seed-user-14', 'Kodaikanal Mist Lodge', 'STAY', 'Kodaikanal', 10.2381, 77.4892, 18, 'APPROVED', 2600, 12, true),
+              ('prov-kodaikanal-trans-01', 'seed-user-15', 'Hill Station Cabs Kodaikanal', 'TRANSPORT', 'Kodaikanal', 10.2400, 77.4900, 30, 'APPROVED', 1500, 4, true),
+              ('prov-pondicherry-stay-01', 'seed-user-16', 'French Quarter Guesthouse', 'STAY', 'Pondicherry', 11.9416, 79.8083, 15, 'APPROVED', 2100, 16, true),
+              ('prov-pondicherry-trans-01', 'seed-user-17', 'Pondy Beach Tours', 'TRANSPORT', 'Pondicherry', 11.9400, 79.8100, 25, 'APPROVED', 1300, 6, true),
+              ('prov-munnar-stay-01', 'seed-user-18', 'Munnar Tea Valley Stay', 'STAY', 'Munnar', 10.0889, 77.0595, 22, 'APPROVED', 2700, 10, true),
+              ('prov-munnar-trans-01', 'seed-user-19', 'Munnar Hill Cabs', 'TRANSPORT', 'Munnar', 10.0900, 77.0610, 45, 'APPROVED', 1700, 5, true),
+              ('prov-wayanad-stay-01', 'seed-user-20', 'Wayanad Forest Retreat', 'STAY', 'Wayanad', 11.6854, 76.1320, 25, 'APPROVED', 2300, 8, true),
+              ('prov-wayanad-trans-01', 'seed-user-21', 'Wayanad Safari Cabs', 'TRANSPORT', 'Wayanad', 11.6870, 76.1340, 50, 'APPROVED', 1900, 6, true),
+              ('prov-alleppey-stay-01', 'seed-user-22', 'Alleppey Backwater Houseboat', 'STAY', 'Alleppey', 9.4981, 76.3388, 20, 'APPROVED', 3500, 6, true),
+              ('prov-alleppey-trans-01', 'seed-user-23', 'Alleppey Local Transport', 'TRANSPORT', 'Alleppey', 9.5000, 76.3400, 30, 'APPROVED', 1200, 4, true)
+              ON CONFLICT (id) DO NOTHING;
+        - sql:
+            sql: |
+              UPDATE regions SET status = 'LIVE'
+              WHERE name IN ('Mysuru', 'Gokarna', 'Kodaikanal', 'Pondicherry', 'Munnar', 'Wayanad', 'Alleppey');

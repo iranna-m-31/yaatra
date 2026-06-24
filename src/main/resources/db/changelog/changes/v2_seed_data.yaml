@@ -1,0 +1,93 @@
+databaseChangeLog:
+  - changeSet:
+      id: v2-seed-places
+      author: yaatraa
+      changes:
+        - insert:
+            tableName: places
+            columns:
+              - column: { name: id, value: place-coorg-abbey }
+              - column: { name: name, value: Abbey Falls }
+              - column: { name: category, value: waterfall }
+              - column: { name: region, value: Coorg }
+              - column: { name: latitude, valueNumeric: 12.4554 }
+              - column: { name: longitude, valueNumeric: 75.7196 }
+              - column: { name: entry_fee, valueNumeric: 15 }
+              - column: { name: popularity_score, valueNumeric: 92 }
+              - column: { name: description, value: Scenic waterfall near Madikeri }
+        - insert:
+            tableName: places
+            columns:
+              - column: { name: id, value: place-coorg-fort }
+              - column: { name: name, value: Madikeri Fort }
+              - column: { name: category, value: heritage }
+              - column: { name: region, value: Coorg }
+              - column: { name: latitude, valueNumeric: 12.4244 }
+              - column: { name: longitude, valueNumeric: 75.7382 }
+              - column: { name: entry_fee, valueNumeric: 0 }
+              - column: { name: popularity_score, valueNumeric: 85 }
+              - column: { name: description, value: Historic hill fort in Madikeri }
+        - insert:
+            tableName: places
+            columns:
+              - column: { name: id, value: place-ooty-lake }
+              - column: { name: name, value: Ooty Lake }
+              - column: { name: category, value: viewpoint }
+              - column: { name: region, value: Ooty }
+              - column: { name: latitude, valueNumeric: 11.5069 }
+              - column: { name: longitude, valueNumeric: 76.6935 }
+              - column: { name: entry_fee, valueNumeric: 10 }
+              - column: { name: popularity_score, valueNumeric: 90 }
+              - column: { name: description, value: Boating lake in Nilgiris }
+        - insert:
+            tableName: places
+            columns:
+              - column: { name: id, value: place-ooty-garden }
+              - column: { name: name, value: Botanical Garden }
+              - column: { name: category, value: garden }
+              - column: { name: region, value: Ooty }
+              - column: { name: latitude, valueNumeric: 11.5026 }
+              - column: { name: longitude, valueNumeric: 76.6847 }
+              - column: { name: entry_fee, valueNumeric: 30 }
+              - column: { name: popularity_score, valueNumeric: 88 }
+              - column: { name: description, value: Government Botanical Gardens }
+        - insert:
+            tableName: places
+            columns:
+              - column: { name: id, value: place-hampi-virupaksha }
+              - column: { name: name, value: Virupaksha Temple }
+              - column: { name: category, value: temple }
+              - column: { name: region, value: Hampi }
+              - column: { name: latitude, valueNumeric: 15.3350 }
+              - column: { name: longitude, valueNumeric: 76.4600 }
+              - column: { name: entry_fee, valueNumeric: 0 }
+              - column: { name: popularity_score, valueNumeric: 95 }
+              - column: { name: description, value: UNESCO heritage temple complex }
+        - insert:
+            tableName: places
+            columns:
+              - column: { name: id, value: place-hampi-vittala }
+              - column: { name: name, value: Vittala Temple }
+              - column: { name: category, value: temple }
+              - column: { name: region, value: Hampi }
+              - column: { name: latitude, valueNumeric: 15.3420 }
+              - column: { name: longitude, valueNumeric: 76.4780 }
+              - column: { name: entry_fee, valueNumeric: 40 }
+              - column: { name: popularity_score, valueNumeric: 93 }
+              - column: { name: description, value: Iconic stone chariot monument }
+  - changeSet:
+      id: v2-seed-providers
+      author: yaatraa
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO service_providers (id, user_id, business_name, category, region, latitude, longitude, service_radius_km, kyc_status, base_price, capacity, active) VALUES
+              ('prov-coorg-stay-01', 'seed-user-1', 'Coorg Mist Homestay', 'STAY', 'Coorg', 12.4200, 75.7400, 20, 'APPROVED', 2500, 12, true),
+              ('prov-coorg-stay-02', 'seed-user-2', 'Madikeri Heritage Inn', 'STAY', 'Coorg', 12.4250, 75.7350, 15, 'APPROVED', 3200, 20, true),
+              ('prov-coorg-trans-01', 'seed-user-3', 'Coorg Cab Services', 'TRANSPORT', 'Coorg', 12.4180, 75.7420, 50, 'APPROVED', 1800, 8, true),
+              ('prov-ooty-stay-01', 'seed-user-4', 'Nilgiri View Resort', 'STAY', 'Ooty', 11.5050, 76.6900, 20, 'APPROVED', 2800, 15, true),
+              ('prov-ooty-stay-02', 'seed-user-5', 'Ooty Lake Lodge', 'STAY', 'Ooty', 11.5080, 76.6950, 15, 'APPROVED', 2200, 10, true),
+              ('prov-ooty-trans-01', 'seed-user-6', 'Blue Mountain Cabs', 'TRANSPORT', 'Ooty', 11.5020, 76.6880, 40, 'APPROVED', 1500, 6, true),
+              ('prov-hampi-stay-01', 'seed-user-7', 'Hampi Riverside Stay', 'STAY', 'Hampi', 15.3300, 76.4650, 15, 'APPROVED', 2000, 8, true),
+              ('prov-hampi-stay-02', 'seed-user-8', 'Heritage Hampi Guesthouse', 'STAY', 'Hampi', 15.3380, 76.4700, 20, 'APPROVED', 1800, 12, true),
+              ('prov-hampi-trans-01', 'seed-user-9', 'Hampi Explorer Tours', 'TRANSPORT', 'Hampi', 15.3350, 76.4600, 35, 'APPROVED', 1200, 5, true);

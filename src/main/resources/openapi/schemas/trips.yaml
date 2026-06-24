@@ -1,0 +1,159 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://jsonapi.openapi.spring/schemas/trips.yaml
+title: Trip
+type: object
+x-entity: Trip
+x-resource-type: trips
+x-filterable:
+  - id
+  - userId
+  - title
+  - status
+  - destinationRegion
+  - budgetTier
+  - travelStyle
+  - groupSize
+x-sortable:
+  - title
+  - status
+  - destinationRegion
+  - days
+  - createdAt
+properties:
+  '@id':
+    type: string
+    x-field: /Trip/id
+  userId:
+    type: string
+    x-field: /Trip/userId
+    x-filterable: true
+  title:
+    type: string
+    x-field: /Trip/title
+    x-filterable: true
+    x-sortable: true
+  status:
+    type: string
+    x-field: /Trip/status
+    x-filterable: true
+    x-sortable: true
+  startPoint:
+    type: string
+    x-field: /Trip/startPoint
+  destinationRegion:
+    type: string
+    x-field: /Trip/destinationRegion
+    x-filterable: true
+    x-sortable: true
+  days:
+    type: integer
+    x-field: /Trip/days
+    x-sortable: true
+  budgetTier:
+    type: string
+    x-field: /Trip/budgetTier
+    x-filterable: true
+  travelStyle:
+    type: string
+    x-field: /Trip/travelStyle
+    x-filterable: true
+  groupSize:
+    type: integer
+    x-field: /Trip/groupSize
+    x-filterable: true
+  selectedPlanId:
+    type: string
+    x-field: /Trip/selectedPlanId
+  waypoints:
+    type: array
+    x-field: /Trip/waypoints
+  createdAt:
+    type: string
+    format: date-time
+    x-field: /Trip/createdAt
+    x-sortable: true
+
+dependentSchemas:
+  $:
+    discriminator:
+      propertyName: $
+    anyOf:
+      - $ref: '#/$defs/add-request'
+        x-service: tripService.create
+      - $ref: '#/$defs/find-request'
+        x-service: tripService.findAll
+      - $ref: '#/$defs/find-by-id-request'
+        x-service: tripService.findById
+      - $ref: '#/$defs/update-request'
+        x-service: tripService.update
+      - $ref: '#/$defs/remove-request'
+        x-service: tripService.delete
+      - $ref: '#/$defs/generate-itineraries-request'
+        x-service: tripService.generateItineraries
+      - $ref: '#/$defs/select-plan-request'
+        x-service: tripService.selectPlan
+
+$defs:
+  include:
+    enum: []
+  add-request:
+    type: object
+    required: [title, destinationRegion, days, budgetTier, travelStyle, groupSize]
+    properties:
+      $include:
+        $ref: '#/$defs/include'
+      $params:
+        type: object
+        properties:
+          fields:
+            type: object
+  find-request:
+    type: object
+    properties:
+      $include:
+        $ref: '#/$defs/include'
+      $params:
+        type: object
+        properties:
+          fields:
+            type: object
+  find-by-id-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+      $include:
+        $ref: '#/$defs/include'
+  update-request:
+    type: object
+    properties:
+      $params:
+        type: object
+  remove-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+  generate-itineraries-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+  select-plan-request:
+    type: object
+    required: ['@id', 'selectedPlanId']
+    properties:
+      '@id':
+        type: string
+      selectedPlanId:
+        type: string
+  add-response: {}
+  find-response: {}
+  find-by-id-response: {}
+  update-response: {}
+  remove-response: {}
+  generate-itineraries-response: {}
+  select-plan-response: {}

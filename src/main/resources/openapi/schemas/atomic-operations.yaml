@@ -1,0 +1,114 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://jsonapi.openapi.spring/schemas/atomic-operations.yaml
+
+$defs:
+  atomic-operation-ref:
+    type: object
+    required: [type, id]
+    properties:
+      type: { type: string }
+      id: { type: string }
+      relationship: { type: string }
+      lid: { type: string }
+
+  atomic-operation:
+    type: object
+    required: [op]
+    properties:
+      op:
+        type: string
+        enum: [add, update, remove, confirm, partial-confirm, cancel]
+      data:
+        type: object
+        additionalProperties: true
+      ref:
+        $ref: '#/$defs/atomic-operation-ref'
+
+  atomic-operations-document:
+    type: object
+    required: ['atomic:operations']
+    properties:
+      atomic:operations:
+        type: array
+        minItems: 1
+        items:
+          oneOf:
+            - $ref: '#/$defs/atomic-operation'
+            - $ref: '#/$defs/trip-confirm'
+            - $ref: '#/$defs/booking-partial-confirm'
+            - $ref: '#/$defs/booking-confirm'
+            - $ref: '#/$defs/booking-cancel'
+
+  trip-confirm:
+    type: object
+    description: Confirm trip — select plan and trigger provider dispatch
+    required: [op, data]
+    properties:
+      op:
+        const: confirm
+      data:
+        type: object
+        required: [type, id]
+        properties:
+          type:
+            const: trips
+          id:
+            type: string
+          attributes:
+            type: object
+            properties:
+              selectedPlanId:
+                type: string
+
+  booking-partial-confirm:
+    type: object
+    description: Proceed with subset of accepted provider requests
+    required: [op, data]
+    properties:
+      op:
+        const: partial-confirm
+      data:
+        type: object
+        required: [type, id]
+        properties:
+          type:
+            const: bookings
+          id:
+            type: string
+
+  booking-confirm:
+    type: object
+    description: Confirm booking when all required providers accepted
+    required: [op, data]
+    properties:
+      op:
+        const: confirm
+      data:
+        type: object
+        required: [type, id]
+        properties:
+          type:
+            const: bookings
+          id:
+            type: string
+
+  booking-cancel:
+    type: object
+    description: Cancel booking and cascade provider notifications
+    required: [op, data]
+    properties:
+      op:
+        const: cancel
+      data:
+        type: object
+        required: [type, id]
+        properties:
+          type:
+            const: bookings
+          id:
+            type: string
+          attributes:
+            type: object
+            properties:
+              reason:
+                type: string

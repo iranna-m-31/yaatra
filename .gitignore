@@ -1,0 +1,11 @@
+**/.git
+**/.gradle
+**/build
+**/node_modules
+**/.env
+**/bin
+**/.cursor
+**/.idea
+**/*.iml
+e2e/test-results
+e2e/playwright-report

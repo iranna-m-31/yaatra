@@ -1,0 +1,72 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://jsonapi.openapi.spring/schemas/cancellations.yaml
+title: Cancellation
+type: object
+x-entity: Cancellation
+x-resource-type: cancellations
+x-filterable:
+  - id
+  - bookingId
+  - status
+x-sortable:
+  - status
+  - cancelledAt
+properties:
+  '@id':
+    type: string
+    x-field: /Cancellation/id
+  bookingId:
+    type: string
+    x-field: /Cancellation/bookingId
+    x-filterable: true
+  reason:
+    type: string
+    x-field: /Cancellation/reason
+  refundPolicy:
+    type: string
+    x-field: /Cancellation/refundPolicy
+  status:
+    type: string
+    x-field: /Cancellation/status
+    x-filterable: true
+    x-sortable: true
+  cancelledAt:
+    type: string
+    format: date-time
+    x-field: /Cancellation/cancelledAt
+    x-sortable: true
+
+dependentSchemas:
+  $:
+    discriminator:
+      propertyName: $
+    anyOf:
+      - $ref: '#/$defs/add-request'
+        x-service: cancellationService.create
+      - $ref: '#/$defs/find-by-id-request'
+        x-service: cancellationService.findById
+
+$defs:
+  include:
+    enum: []
+  add-request:
+    type: object
+    required: [bookingId, reason]
+    properties:
+      $include:
+        $ref: '#/$defs/include'
+      $params:
+        type: object
+        properties:
+          fields:
+            type: object
+  find-by-id-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+      $include:
+        $ref: '#/$defs/include'
+  add-response: {}
+  find-by-id-response: {}

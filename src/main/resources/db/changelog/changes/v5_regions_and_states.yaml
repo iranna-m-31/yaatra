@@ -1,0 +1,55 @@
+databaseChangeLog:
+  - changeSet:
+      id: v5-regions-table
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: regions
+            columns:
+              - column:
+                  name: id
+                  type: varchar(64)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: varchar(128)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: state
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: centroid_lat
+                  type: double precision
+                  constraints:
+                    nullable: false
+              - column:
+                  name: centroid_lng
+                  type: double precision
+                  constraints:
+                    nullable: false
+              - column:
+                  name: default_radius_km
+                  type: double precision
+                  defaultValueNumeric: 25
+  - changeSet:
+      id: v5-regions-seed
+      author: yaatraa
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO regions (id, name, state, centroid_lat, centroid_lng, default_radius_km) VALUES
+              ('region-coorg', 'Coorg', 'Karnataka', 12.4200, 75.7400, 25),
+              ('region-hampi', 'Hampi', 'Karnataka', 15.3300, 76.4650, 30),
+              ('region-mysuru', 'Mysuru', 'Karnataka', 12.2958, 76.6394, 25),
+              ('region-gokarna', 'Gokarna', 'Karnataka', 14.5470, 74.3188, 20),
+              ('region-ooty', 'Ooty', 'Tamil Nadu', 11.5050, 76.6900, 25),
+              ('region-kodaikanal', 'Kodaikanal', 'Tamil Nadu', 10.2381, 77.4892, 20),
+              ('region-pondicherry', 'Pondicherry', 'Tamil Nadu', 11.9416, 79.8083, 20),
+              ('region-munnar', 'Munnar', 'Kerala', 10.0889, 77.0595, 25),
+              ('region-wayanad', 'Wayanad', 'Kerala', 11.6854, 76.1320, 25),
+              ('region-alleppey', 'Alleppey', 'Kerala', 9.4981, 76.3388, 20)
+              ON CONFLICT (id) DO NOTHING;

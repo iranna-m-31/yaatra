@@ -1,0 +1,92 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://jsonapi.openapi.spring/schemas/itineraries.yaml
+title: Itinerary
+type: object
+x-entity: Itinerary
+x-resource-type: itineraries
+x-filterable:
+  - id
+  - tripId
+  - variantName
+  - selected
+x-sortable:
+  - variantName
+  - totalCostPerPerson
+  - totalCostGroup
+properties:
+  '@id':
+    type: string
+    x-field: /Itinerary/id
+  tripId:
+    type: string
+    x-field: /Itinerary/tripId
+    x-filterable: true
+  variantName:
+    type: string
+    x-field: /Itinerary/variantName
+    x-filterable: true
+    x-sortable: true
+  summary:
+    type: string
+    x-field: /Itinerary/summary
+  totalCostPerPerson:
+    type: number
+    x-field: /Itinerary/totalCostPerPerson
+    x-sortable: true
+  totalCostGroup:
+    type: number
+    x-field: /Itinerary/totalCostGroup
+    x-sortable: true
+  dayScheduleJson:
+    type: string
+    x-field: /Itinerary/dayScheduleJson
+  costBreakdownJson:
+    type: string
+    x-field: /Itinerary/costBreakdownJson
+  selected:
+    type: boolean
+    x-field: /Itinerary/selected
+    x-filterable: true
+
+dependentSchemas:
+  $:
+    discriminator:
+      propertyName: $
+    anyOf:
+      - $ref: '#/$defs/find-request'
+        x-service: itineraryService.findAll
+      - $ref: '#/$defs/find-by-id-request'
+        x-service: itineraryService.findById
+      - $ref: '#/$defs/select-plan-request'
+        x-service: itineraryService.selectPlan
+
+$defs:
+  include:
+    enum: []
+  find-request:
+    type: object
+    properties:
+      $include:
+        $ref: '#/$defs/include'
+      $params:
+        type: object
+        properties:
+          fields:
+            type: object
+  find-by-id-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+      $include:
+        $ref: '#/$defs/include'
+  select-plan-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+  find-response: {}
+  find-by-id-response: {}
+  select-plan-response: {}

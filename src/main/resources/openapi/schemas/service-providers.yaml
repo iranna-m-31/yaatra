@@ -1,0 +1,124 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://jsonapi.openapi.spring/schemas/service-providers.yaml
+title: ServiceProvider
+type: object
+x-entity: ServiceProvider
+x-resource-type: serviceProviders
+x-filterable:
+  - id
+  - userId
+  - businessName
+  - category
+  - region
+  - kycStatus
+  - active
+x-sortable:
+  - businessName
+  - category
+  - region
+  - basePrice
+  - capacity
+properties:
+  '@id':
+    type: string
+    x-field: /ServiceProvider/id
+  userId:
+    type: string
+    x-field: /ServiceProvider/userId
+    x-filterable: true
+  businessName:
+    type: string
+    x-field: /ServiceProvider/businessName
+    x-filterable: true
+    x-sortable: true
+  category:
+    type: string
+    x-field: /ServiceProvider/category
+    x-filterable: true
+    x-sortable: true
+  region:
+    type: string
+    x-field: /ServiceProvider/region
+    x-filterable: true
+    x-sortable: true
+  latitude:
+    type: number
+    x-field: /ServiceProvider/latitude
+  longitude:
+    type: number
+    x-field: /ServiceProvider/longitude
+  serviceRadiusKm:
+    type: number
+    x-field: /ServiceProvider/serviceRadiusKm
+  kycStatus:
+    type: string
+    x-field: /ServiceProvider/kycStatus
+    x-filterable: true
+  basePrice:
+    type: number
+    x-field: /ServiceProvider/basePrice
+    x-sortable: true
+  capacity:
+    type: integer
+    x-field: /ServiceProvider/capacity
+    x-sortable: true
+  active:
+    type: boolean
+    x-field: /ServiceProvider/active
+    x-filterable: true
+
+dependentSchemas:
+  $:
+    discriminator:
+      propertyName: $
+    anyOf:
+      - $ref: '#/$defs/add-request'
+        x-service: serviceProviderService.create
+      - $ref: '#/$defs/find-request'
+        x-service: serviceProviderService.findAll
+      - $ref: '#/$defs/find-by-id-request'
+        x-service: serviceProviderService.findById
+      - $ref: '#/$defs/update-request'
+        x-service: serviceProviderService.update
+
+$defs:
+  include:
+    enum: []
+  add-request:
+    type: object
+    required: [businessName, category, region, latitude, longitude, basePrice, capacity]
+    properties:
+      $include:
+        $ref: '#/$defs/include'
+      $params:
+        type: object
+        properties:
+          fields:
+            type: object
+  find-request:
+    type: object
+    properties:
+      $include:
+        $ref: '#/$defs/include'
+      $params:
+        type: object
+        properties:
+          fields:
+            type: object
+  find-by-id-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+      $include:
+        $ref: '#/$defs/include'
+  update-request:
+    type: object
+    properties:
+      $params:
+        type: object
+  add-response: {}
+  find-response: {}
+  find-by-id-response: {}
+  update-response: {}

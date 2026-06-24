@@ -1,0 +1,117 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://jsonapi.openapi.spring/schemas/booking-requests.yaml
+title: BookingRequest
+type: object
+x-entity: BookingRequest
+x-resource-type: bookingRequests
+x-filterable:
+  - id
+  - bookingId
+  - providerId
+  - category
+  - status
+x-sortable:
+  - category
+  - status
+  - offeredPrice
+  - slaDeadline
+  - respondedAt
+properties:
+  '@id':
+    type: string
+    x-field: /BookingRequest/id
+  bookingId:
+    type: string
+    x-field: /BookingRequest/bookingId
+    x-filterable: true
+  providerId:
+    type: string
+    x-field: /BookingRequest/providerId
+    x-filterable: true
+  category:
+    type: string
+    x-field: /BookingRequest/category
+    x-filterable: true
+    x-sortable: true
+  status:
+    type: string
+    x-field: /BookingRequest/status
+    x-filterable: true
+    x-sortable: true
+  offeredPrice:
+    type: number
+    x-field: /BookingRequest/offeredPrice
+    x-sortable: true
+  slaDeadline:
+    type: string
+    format: date-time
+    x-field: /BookingRequest/slaDeadline
+    x-sortable: true
+  respondedAt:
+    type: string
+    format: date-time
+    x-field: /BookingRequest/respondedAt
+    x-sortable: true
+
+dependentSchemas:
+  $:
+    discriminator:
+      propertyName: $
+    anyOf:
+      - $ref: '#/$defs/find-request'
+        x-service: bookingRequestService.findAll
+      - $ref: '#/$defs/find-by-id-request'
+        x-service: bookingRequestService.findById
+      - $ref: '#/$defs/accept-request'
+        x-service: bookingRequestService.accept
+      - $ref: '#/$defs/decline-request'
+        x-service: bookingRequestService.decline
+      - $ref: '#/$defs/counter-request'
+        x-service: bookingRequestService.counter
+
+$defs:
+  include:
+    enum: []
+  find-request:
+    type: object
+    properties:
+      $include:
+        $ref: '#/$defs/include'
+      $params:
+        type: object
+        properties:
+          fields:
+            type: object
+  find-by-id-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+      $include:
+        $ref: '#/$defs/include'
+  accept-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+  decline-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+  counter-request:
+    type: object
+    required: ['@id', 'offeredPrice']
+    properties:
+      '@id':
+        type: string
+      offeredPrice:
+        type: number
+  find-response: {}
+  find-by-id-response: {}
+  accept-response: {}
+  decline-response: {}
+  counter-response: {}

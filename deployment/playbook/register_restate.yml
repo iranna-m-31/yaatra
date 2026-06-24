@@ -1,0 +1,37 @@
+---
+- name: Restate Registration Playbook
+  hosts: all
+  become: yes
+  vars:
+    container_name: "restate-admin"
+    handler_url: "{{ HANDLER_URL | default('') | trim }}"
+
+  tasks:
+
+    - name: Validate handler URL is provided
+      assert:
+        that:
+          - handler_url | length > 0
+        fail_msg: "HANDLER_URL is required but not provided or empty"
+
+    - name: Ensure container is running (exact match)
+      command:
+        argv:
+          - docker
+          - inspect
+          - -f
+          - "{{ '{{.State.Running}}' }}"
+          - "{{ container_name }}"
+      register: container_status
+      changed_when: false
+      failed_when: container_status.stdout != "true"
+
+    - name: Register the Restate deployment
+      shell: "docker exec {{ container_name }} restate deployments register {{ handler_url }} --force --yes"
+      register: registration_output
+      changed_when: 
+        - "'[OK]: DEPLOYMENT:' in registration_output.stdout"
+
+    - name: Show registration results
+      debug:
+        msg: "{{ registration_output.stdout_lines | default(['Error or No Output']) | last }}"

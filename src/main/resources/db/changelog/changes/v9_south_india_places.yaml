@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: v9-south-india-places
+      author: yaatraa
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO places (id, name, category, region, latitude, longitude, entry_fee, popularity_score, description, ticket_availability) VALUES
+              ('place-mysuru-palace', 'Mysuru Palace', 'heritage', 'Mysuru', 12.3051, 76.6552, 70, 95, 'Illuminated royal palace of the Wodeyars', 'AVAILABLE'),
+              ('place-mysuru-chamundi', 'Chamundi Hills', 'viewpoint', 'Mysuru', 12.2729, 76.6700, 0, 88, 'Hilltop temple with city views', 'NOT_APPLICABLE'),
+              ('place-gokarna-beach', 'Om Beach', 'beach', 'Gokarna', 14.5250, 74.3360, 0, 90, 'Scenic beach shaped like Om symbol', 'NOT_APPLICABLE'),
+              ('place-gokarna-mahabaleshwar', 'Mahabaleshwar Temple', 'temple', 'Gokarna', 14.5490, 74.3180, 0, 85, 'Ancient Shiva temple on the coast', 'NOT_APPLICABLE'),
+              ('place-kodaikanal-lake', 'Kodaikanal Lake', 'viewpoint', 'Kodaikanal', 10.2360, 77.4880, 30, 91, 'Star-shaped lake in the Palani hills', 'AVAILABLE'),
+              ('place-kodaikanal-pillar', 'Pillar Rocks', 'viewpoint', 'Kodaikanal', 10.2090, 77.4700, 5, 87, 'Three granite boulders overlooking valleys', 'NOT_APPLICABLE'),
+              ('place-pondy-promenade', 'Rock Beach Promenade', 'beach', 'Pondicherry', 11.9340, 79.8350, 0, 89, 'Seaside walk with French Quarter nearby', 'NOT_APPLICABLE'),
+              ('place-pondy-auroville', 'Auroville Matrimandir', 'heritage', 'Pondicherry', 12.0060, 79.8100, 0, 86, 'Experimental township and golden dome', 'AVAILABLE'),
+              ('place-munnar-tea', 'Tea Gardens', 'garden', 'Munnar', 10.0890, 77.0590, 0, 93, 'Rolling tea estates and viewpoints', 'NOT_APPLICABLE'),
+              ('place-munnar-echo', 'Echo Point', 'viewpoint', 'Munnar', 10.0780, 77.1250, 0, 88, 'Scenic point with lake reflections', 'NOT_APPLICABLE'),
+              ('place-wayanad-edakkal', 'Edakkal Caves', 'heritage', 'Wayanad', 11.6260, 76.2340, 20, 84, 'Prehistoric petroglyphs in cliff caves', 'AVAILABLE'),
+              ('place-wayanad-banasura', 'Banasura Sagar Dam', 'viewpoint', 'Wayanad', 11.6700, 75.9600, 10, 82, 'Largest earthen dam in India', 'NOT_APPLICABLE'),
+              ('place-alleppey-backwater', 'Alleppey Backwaters', 'viewpoint', 'Alleppey', 9.4980, 76.3380, 0, 94, 'Houseboat cruises through canals', 'NOT_APPLICABLE'),
+              ('place-alleppey-beach', 'Alleppey Beach', 'beach', 'Alleppey', 9.4900, 76.3200, 0, 87, 'Historic pier and sandy coast', 'NOT_APPLICABLE')
+              ON CONFLICT (id) DO NOTHING;

@@ -1,0 +1,132 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://jsonapi.openapi.spring/schemas/places.yaml
+title: Place
+type: object
+x-entity: Place
+x-resource-type: places
+x-filterable:
+  - id
+  - name
+  - category
+  - region
+  - popularityScore
+x-sortable:
+  - name
+  - category
+  - region
+  - popularityScore
+  - entryFee
+properties:
+  '@id':
+    type: string
+    x-field: /Place/id
+  name:
+    type: string
+    x-field: /Place/name
+    x-filterable: true
+    x-sortable: true
+  category:
+    type: string
+    x-field: /Place/category
+    x-filterable: true
+    x-sortable: true
+  region:
+    type: string
+    x-field: /Place/region
+    x-filterable: true
+    x-sortable: true
+  latitude:
+    type: number
+    x-field: /Place/latitude
+  longitude:
+    type: number
+    x-field: /Place/longitude
+  entryFee:
+    type: number
+    x-field: /Place/entryFee
+    x-sortable: true
+  popularityScore:
+    type: integer
+    x-field: /Place/popularityScore
+    x-filterable: true
+    x-sortable: true
+  description:
+    type: string
+    x-field: /Place/description
+  ticketRequired:
+    type: boolean
+    x-field: /Place/ticketRequired
+  ticketAuthority:
+    type: string
+    x-field: /Place/ticketAuthority
+  ticketBookingUrl:
+    type: string
+    x-field: /Place/ticketBookingUrl
+  ticketAvailability:
+    type: string
+    x-field: /Place/ticketAvailability
+
+dependentSchemas:
+  $:
+    discriminator:
+      propertyName: $
+    anyOf:
+      - $ref: '#/$defs/add-request'
+        x-service: placeService.create
+      - $ref: '#/$defs/find-request'
+        x-service: placeService.findAll
+      - $ref: '#/$defs/find-by-id-request'
+        x-service: placeService.findById
+      - $ref: '#/$defs/update-request'
+        x-service: placeService.update
+      - $ref: '#/$defs/find-missed-nearby-request'
+        x-service: placeService.findMissedPlaces
+
+$defs:
+  include:
+    enum: []
+  add-request:
+    type: object
+    required: [name, category, region, latitude, longitude]
+    properties:
+      $include:
+        $ref: '#/$defs/include'
+      $params:
+        type: object
+        properties:
+          fields:
+            type: object
+  find-request:
+    type: object
+    properties:
+      $include:
+        $ref: '#/$defs/include'
+      $params:
+        type: object
+        properties:
+          fields:
+            type: object
+  find-by-id-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+      $include:
+        $ref: '#/$defs/include'
+  update-request:
+    type: object
+    properties:
+      $params:
+        type: object
+  find-missed-nearby-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+  add-response: {}
+  find-response: {}
+  find-by-id-response: {}
+  update-response: {}
+  find-missed-nearby-response: {}

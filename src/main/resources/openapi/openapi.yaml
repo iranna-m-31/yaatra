@@ -1,0 +1,677 @@
+openapi: 3.1.1
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+
+info:
+  title: Yaatraa Travel Platform API
+  version: 1.0.0
+  description: JSON:API travel planning, booking, and provider management for Yaatraa MVP.
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+  /api/users/{id}:
+    get:
+      operationId: users.findById
+      summary: Get user profile
+      x-entity-schema: schemas/users.yaml
+      x-operation: find-by-id-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/trips:
+    get:
+      operationId: trips.findAll
+      summary: List trips
+      x-entity-schema: schemas/trips.yaml
+      x-operation: find-request
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+        - $ref: '#/components/parameters/pageOffset'
+        - $ref: '#/components/parameters/pageLimit'
+        - $ref: '#/components/parameters/sort'
+        - $ref: '#/components/parameters/filter'
+        - $ref: '#/components/parameters/include'
+      responses:
+        '200':
+          $ref: '#/components/responses/CollectionResponse'
+    post:
+      operationId: trips.create
+      summary: Create trip
+      x-entity-schema: schemas/trips.yaml
+      x-operation: add-request
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/jsonapi-request-document'
+      responses:
+        '201':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/trips/{id}:
+    get:
+      operationId: trips.findById
+      x-entity-schema: schemas/trips.yaml
+      x-operation: find-by-id-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      operationId: trips.update
+      x-entity-schema: schemas/trips.yaml
+      x-operation: update-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/jsonapi-request-document'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+    delete:
+      operationId: trips.delete
+      x-entity-schema: schemas/trips.yaml
+      x-operation: remove-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '204':
+          description: No content
+
+  /api/trips/{id}/generate-itineraries:
+    post:
+      operationId: trips.generateItineraries
+      summary: Generate itinerary variants for a trip
+      x-entity-schema: schemas/trips.yaml
+      x-operation: generate-itineraries-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/trips/{id}/select-plan:
+    post:
+      operationId: trips.selectPlan
+      summary: Select an itinerary plan for booking
+      x-entity-schema: schemas/trips.yaml
+      x-operation: select-plan-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/jsonapi-request-document'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/places:
+    get:
+      operationId: places.findAll
+      x-entity-schema: schemas/places.yaml
+      x-operation: find-request
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+        - $ref: '#/components/parameters/pageOffset'
+        - $ref: '#/components/parameters/pageLimit'
+        - $ref: '#/components/parameters/sort'
+        - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          $ref: '#/components/responses/CollectionResponse'
+    post:
+      operationId: places.create
+      x-entity-schema: schemas/places.yaml
+      x-operation: add-request
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/jsonapi-request-document'
+      responses:
+        '201':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/places/{id}:
+    get:
+      operationId: places.findById
+      x-entity-schema: schemas/places.yaml
+      x-operation: find-by-id-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+    patch:
+      operationId: places.update
+      x-entity-schema: schemas/places.yaml
+      x-operation: update-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/jsonapi-request-document'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/places/{id}/missed-nearby:
+    get:
+      operationId: places.findMissedNearby
+      summary: Suggest missed nearby attractions for a place
+      x-entity-schema: schemas/places.yaml
+      x-operation: find-missed-nearby-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+        - $ref: '#/components/parameters/pageOffset'
+        - $ref: '#/components/parameters/pageLimit'
+      responses:
+        '200':
+          $ref: '#/components/responses/CollectionResponse'
+
+  /api/itineraries:
+    get:
+      operationId: itineraries.findAll
+      x-entity-schema: schemas/itineraries.yaml
+      x-operation: find-request
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+        - $ref: '#/components/parameters/pageOffset'
+        - $ref: '#/components/parameters/pageLimit'
+        - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          $ref: '#/components/responses/CollectionResponse'
+
+  /api/itineraries/{id}:
+    get:
+      operationId: itineraries.findById
+      x-entity-schema: schemas/itineraries.yaml
+      x-operation: find-by-id-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/itineraries/{id}/select:
+    post:
+      operationId: itineraries.selectPlan
+      x-entity-schema: schemas/itineraries.yaml
+      x-operation: select-plan-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/bookings:
+    get:
+      operationId: bookings.findAll
+      x-entity-schema: schemas/bookings.yaml
+      x-operation: find-request
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+        - $ref: '#/components/parameters/pageOffset'
+        - $ref: '#/components/parameters/pageLimit'
+        - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          $ref: '#/components/responses/CollectionResponse'
+    post:
+      operationId: bookings.create
+      x-entity-schema: schemas/bookings.yaml
+      x-operation: add-request
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/jsonapi-request-document'
+      responses:
+        '201':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/bookings/{id}:
+    get:
+      operationId: bookings.findById
+      x-entity-schema: schemas/bookings.yaml
+      x-operation: find-by-id-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+    patch:
+      operationId: bookings.update
+      x-entity-schema: schemas/bookings.yaml
+      x-operation: update-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/jsonapi-request-document'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/bookings/{id}/dispatch:
+    post:
+      operationId: bookings.dispatch
+      summary: Dispatch provider availability requests
+      x-entity-schema: schemas/bookings.yaml
+      x-operation: dispatch-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/bookings/{id}/partial-confirm:
+    post:
+      operationId: bookings.partialConfirm
+      x-entity-schema: schemas/bookings.yaml
+      x-operation: partial-confirm-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/bookings/{id}/cancel:
+    post:
+      operationId: bookings.cancel
+      x-entity-schema: schemas/bookings.yaml
+      x-operation: cancel-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/jsonapi-request-document'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/booking-requests:
+    get:
+      operationId: bookingRequests.findAll
+      x-entity-schema: schemas/booking-requests.yaml
+      x-operation: find-request
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+        - $ref: '#/components/parameters/pageOffset'
+        - $ref: '#/components/parameters/pageLimit'
+        - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          $ref: '#/components/responses/CollectionResponse'
+
+  /api/booking-requests/{id}:
+    get:
+      operationId: bookingRequests.findById
+      x-entity-schema: schemas/booking-requests.yaml
+      x-operation: find-by-id-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/booking-requests/{id}/accept:
+    post:
+      operationId: bookingRequests.accept
+      x-entity-schema: schemas/booking-requests.yaml
+      x-operation: accept-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/booking-requests/{id}/decline:
+    post:
+      operationId: bookingRequests.decline
+      x-entity-schema: schemas/booking-requests.yaml
+      x-operation: decline-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/booking-requests/{id}/counter:
+    patch:
+      operationId: bookingRequests.counter
+      x-entity-schema: schemas/booking-requests.yaml
+      x-operation: counter-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/jsonapi-request-document'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/service-providers:
+    get:
+      operationId: serviceProviders.findAll
+      x-entity-schema: schemas/service-providers.yaml
+      x-operation: find-request
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+        - $ref: '#/components/parameters/pageOffset'
+        - $ref: '#/components/parameters/pageLimit'
+        - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          $ref: '#/components/responses/CollectionResponse'
+    post:
+      operationId: serviceProviders.create
+      x-entity-schema: schemas/service-providers.yaml
+      x-operation: add-request
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/jsonapi-request-document'
+      responses:
+        '201':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/service-providers/{id}:
+    get:
+      operationId: serviceProviders.findById
+      x-entity-schema: schemas/service-providers.yaml
+      x-operation: find-by-id-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+    patch:
+      operationId: serviceProviders.update
+      x-entity-schema: schemas/service-providers.yaml
+      x-operation: update-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/jsonapi-request-document'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/cancellations:
+    post:
+      operationId: cancellations.create
+      x-entity-schema: schemas/cancellations.yaml
+      x-operation: add-request
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/jsonapi-request-document'
+      responses:
+        '201':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/cancellations/{id}:
+    get:
+      operationId: cancellations.findById
+      x-entity-schema: schemas/cancellations.yaml
+      x-operation: find-by-id-request
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - $ref: '#/components/parameters/portalId'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/trips/confirm:
+    post:
+      operationId: atomic.confirmTrip
+      summary: Confirm trip booking (atomic)
+      x-atomic-allowed-operations:
+        - trips.confirm
+      x-atomic-operation-services:
+        trips.confirm: atomicTripService.confirmTrip
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: 'schemas/atomic-operations.yaml#/$defs/atomic-operations-document'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/bookings/confirm:
+    post:
+      operationId: atomic.confirmBooking
+      summary: Confirm booking (atomic)
+      x-atomic-allowed-operations:
+        - bookings.confirm
+      x-atomic-operation-services:
+        bookings.confirm: atomicTripService.confirm
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: 'schemas/atomic-operations.yaml#/$defs/atomic-operations-document'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/bookings/partial-confirm:
+    post:
+      operationId: atomic.partialConfirmBooking
+      summary: Partially confirm booking (atomic)
+      x-atomic-allowed-operations:
+        - bookings.partial-confirm
+      x-atomic-operation-services:
+        bookings.partial-confirm: atomicTripService.partialConfirm
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: 'schemas/atomic-operations.yaml#/$defs/atomic-operations-document'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+  /api/bookings/cancel:
+    post:
+      operationId: atomic.cancelBooking
+      summary: Cancel booking (atomic)
+      x-atomic-allowed-operations:
+        - bookings.cancel
+      x-atomic-operation-services:
+        bookings.cancel: atomicTripService.cancel
+      parameters:
+        - $ref: '#/components/parameters/portalId'
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: 'schemas/atomic-operations.yaml#/$defs/atomic-operations-document'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResourceResponse'
+
+components:
+  parameters:
+    portalId:
+      name: portal_id
+      in: query
+      required: true
+      schema:
+        type: string
+    id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    pageOffset:
+      name: page[offset]
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    pageLimit:
+      name: page[limit]
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+    sort:
+      name: sort
+      in: query
+      schema:
+        type: string
+    filter:
+      name: filter
+      in: query
+      schema:
+        type: string
+    include:
+      name: include
+      in: query
+      schema:
+        type: string
+
+  schemas:
+    errorModel:
+      $ref: 'schemas/common.yaml#/$defs/error-object'
+    jsonapi-request-document:
+      $ref: 'schemas/common.yaml#/$defs/jsonapi-request-document'
+    jsonapi-response-document:
+      $ref: 'schemas/common.yaml#/$defs/jsonapi-response-document'
+    jsonapi-error-response:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/errorModel'
+    user:
+      $ref: 'schemas/users.yaml'
+    trip:
+      $ref: 'schemas/trips.yaml'
+    place:
+      $ref: 'schemas/places.yaml'
+    itinerary:
+      $ref: 'schemas/itineraries.yaml'
+    booking:
+      $ref: 'schemas/bookings.yaml'
+    bookingRequest:
+      $ref: 'schemas/booking-requests.yaml'
+    serviceProvider:
+      $ref: 'schemas/service-providers.yaml'
+    cancellation:
+      $ref: 'schemas/cancellations.yaml'
+
+  responses:
+    ResourceResponse:
+      description: Single JSON:API resource
+      content:
+        application/vnd.api+json:
+          schema:
+            $ref: '#/components/schemas/jsonapi-response-document'
+    CollectionResponse:
+      description: JSON:API collection
+      content:
+        application/vnd.api+json:
+          schema:
+            $ref: '#/components/schemas/jsonapi-response-document'
+    BadRequest:
+      description: Bad request
+      content:
+        application/vnd.api+json:
+          schema:
+            $ref: '#/components/schemas/jsonapi-error-response'
+    NotFound:
+      description: Not found
+      content:
+        application/vnd.api+json:
+          schema:
+            $ref: '#/components/schemas/jsonapi-error-response'

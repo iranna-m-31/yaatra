@@ -1,0 +1,52 @@
+databaseChangeLog:
+  - changeSet:
+      id: v8-provider-ratings
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: provider_ratings
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: provider_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: booking_id
+                  type: varchar(36)
+              - column:
+                  name: score
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: comment
+                  type: varchar(1000)
+              - column:
+                  name: created_at
+                  type: "timestamp with time zone"
+        - sql:
+            sql: |
+              INSERT INTO platform_config (config_key, config_value) VALUES
+              ('min_halt_minutes', '15')
+              ON CONFLICT (config_key) DO NOTHING;
+        - sql:
+            sql: |
+              INSERT INTO platform_config (config_key, config_value) VALUES
+              ('min_scenery_minutes', '10')
+              ON CONFLICT (config_key) DO NOTHING;
+        - sql:
+            sql: |
+              INSERT INTO platform_config (config_key, config_value) VALUES
+              ('min_segment_cost_percent', '70')
+              ON CONFLICT (config_key) DO NOTHING;

@@ -1,0 +1,70 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://jsonapi.openapi.spring/schemas/users.yaml
+title: User
+type: object
+x-entity: User
+x-resource-type: users
+properties:
+  '@id':
+    type: string
+    x-field: /User/id
+  email:
+    type: string
+    format: email
+    x-field: /User/email
+  passwordHash:
+    type: string
+    x-field: /User/passwordHash
+  role:
+    type: string
+    x-field: /User/role
+  displayName:
+    type: string
+    x-field: /User/displayName
+  emailVerified:
+    type: boolean
+    x-field: /User/emailVerified
+  createdAt:
+    type: string
+    format: date-time
+    x-field: /User/createdAt
+
+dependentSchemas:
+  $:
+    discriminator:
+      propertyName: $
+    anyOf:
+      - $ref: '#/$defs/register-request'
+        x-service: userService.register
+      - $ref: '#/$defs/find-by-id-request'
+        x-service: userService.findById
+
+$defs:
+  include:
+    enum: []
+  register-request:
+    type: object
+    required: [email, displayName, password]
+    properties:
+      email:
+        type: string
+      displayName:
+        type: string
+      password:
+        type: string
+      passwordHash: false
+      emailVerified: false
+      createdAt: false
+      role: false
+      $params:
+        type: object
+  find-by-id-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+      $include:
+        $ref: '#/$defs/include'
+  register-response: {}
+  find-by-id-response: {}

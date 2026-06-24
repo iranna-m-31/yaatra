@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: v7-places-tickets
+      author: yaatraa
+      changes:
+        - addColumn:
+            tableName: places
+            columns:
+              - column:
+                  name: ticket_required
+                  type: boolean
+                  defaultValueBoolean: false
+              - column:
+                  name: ticket_authority
+                  type: varchar(255)
+              - column:
+                  name: ticket_booking_url
+                  type: varchar(512)
+              - column:
+                  name: ticket_availability
+                  type: varchar(32)
+                  defaultValue: NOT_APPLICABLE
+        - sql:
+            sql: |
+              UPDATE places SET ticket_required = true, ticket_authority = 'ASI', ticket_booking_url = 'https://asi.payumoney.com/', ticket_availability = 'AVAILABLE' WHERE id = 'place-hampi-virupaksha';
+              UPDATE places SET ticket_required = true, ticket_authority = 'TN Forest Dept', ticket_booking_url = 'https://tamilnadutourism.tn.gov.in/', ticket_availability = 'AVAILABLE' WHERE id = 'place-ooty-garden';
+              UPDATE places SET ticket_availability = 'NOT_APPLICABLE' WHERE ticket_availability IS NULL;

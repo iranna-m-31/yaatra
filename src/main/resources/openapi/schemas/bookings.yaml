@@ -1,0 +1,130 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://jsonapi.openapi.spring/schemas/bookings.yaml
+title: Booking
+type: object
+x-entity: Booking
+x-resource-type: bookings
+x-filterable:
+  - id
+  - tripId
+  - userId
+  - status
+x-sortable:
+  - status
+  - travelStartDate
+  - confirmedAt
+properties:
+  '@id':
+    type: string
+    x-field: /Booking/id
+  tripId:
+    type: string
+    x-field: /Booking/tripId
+    x-filterable: true
+  userId:
+    type: string
+    x-field: /Booking/userId
+    x-filterable: true
+  status:
+    type: string
+    x-field: /Booking/status
+    x-filterable: true
+    x-sortable: true
+  travelStartDate:
+    type: string
+    format: date-time
+    x-field: /Booking/travelStartDate
+    x-sortable: true
+  confirmedAt:
+    type: string
+    format: date-time
+    x-field: /Booking/confirmedAt
+    x-sortable: true
+  itineraryPdfUrl:
+    type: string
+    x-field: /Booking/itineraryPdfUrl
+
+dependentSchemas:
+  $:
+    discriminator:
+      propertyName: $
+    anyOf:
+      - $ref: '#/$defs/add-request'
+        x-service: bookingService.create
+      - $ref: '#/$defs/find-request'
+        x-service: bookingService.findAll
+      - $ref: '#/$defs/find-by-id-request'
+        x-service: bookingService.findById
+      - $ref: '#/$defs/update-request'
+        x-service: bookingService.update
+      - $ref: '#/$defs/dispatch-request'
+        x-service: bookingService.dispatch
+      - $ref: '#/$defs/partial-confirm-request'
+        x-service: bookingService.partialConfirm
+      - $ref: '#/$defs/cancel-request'
+        x-service: bookingService.cancel
+
+$defs:
+  include:
+    enum: []
+  add-request:
+    type: object
+    required: [tripId, travelStartDate]
+    properties:
+      $include:
+        $ref: '#/$defs/include'
+      $params:
+        type: object
+        properties:
+          fields:
+            type: object
+  find-request:
+    type: object
+    properties:
+      $include:
+        $ref: '#/$defs/include'
+      $params:
+        type: object
+        properties:
+          fields:
+            type: object
+  find-by-id-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+      $include:
+        $ref: '#/$defs/include'
+  update-request:
+    type: object
+    properties:
+      $params:
+        type: object
+  dispatch-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+  partial-confirm-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+  cancel-request:
+    type: object
+    required: ['@id']
+    properties:
+      '@id':
+        type: string
+      reason:
+        type: string
+  add-response: {}
+  find-response: {}
+  find-by-id-response: {}
+  update-response: {}
+  dispatch-response: {}
+  partial-confirm-response: {}
+  cancel-response: {}

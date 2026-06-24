@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: v6-provider-media
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: provider_media
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: provider_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: media_type
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: url
+                  type: varchar(512)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sort_order
+                  type: int
+                  defaultValueNumeric: 0
+              - column:
+                  name: created_at
+                  type: "timestamp with time zone"

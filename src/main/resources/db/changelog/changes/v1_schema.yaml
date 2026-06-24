@@ -1,0 +1,384 @@
+databaseChangeLog:
+  - changeSet:
+      id: v1-enable-postgis
+      author: yaatraa
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 1
+            sql: SELECT COUNT(*) FROM pg_available_extensions WHERE name = 'postgis'
+      changes:
+        - sql:
+            sql: CREATE EXTENSION IF NOT EXISTS postgis;
+  - changeSet:
+      id: v1-users
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: email
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: password_hash
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: display_name
+                  type: varchar(255)
+              - column:
+                  name: email_verified
+                  type: boolean
+                  defaultValueBoolean: false
+              - column:
+                  name: created_at
+                  type: "timestamp with time zone"
+  - changeSet:
+      id: v1-trips
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: trips
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: user_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(255)
+              - column:
+                  name: status
+                  type: varchar(32)
+              - column:
+                  name: start_point
+                  type: varchar(255)
+              - column:
+                  name: destination_region
+                  type: varchar(128)
+              - column:
+                  name: days
+                  type: int
+              - column:
+                  name: budget_tier
+                  type: varchar(32)
+              - column:
+                  name: travel_style
+                  type: varchar(32)
+              - column:
+                  name: group_size
+                  type: int
+              - column:
+                  name: selected_plan_id
+                  type: varchar(36)
+              - column:
+                  name: created_at
+                  type: "timestamp with time zone"
+  - changeSet:
+      id: v1-places
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: places
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: category
+                  type: varchar(64)
+              - column:
+                  name: region
+                  type: varchar(128)
+              - column:
+                  name: latitude
+                  type: "double precision"
+              - column:
+                  name: longitude
+                  type: "double precision"
+              - column:
+                  name: entry_fee
+                  type: "numeric(12,2)"
+                  defaultValueNumeric: 0
+              - column:
+                  name: popularity_score
+                  type: int
+              - column:
+                  name: description
+                  type: text
+        - createIndex:
+            tableName: places
+            indexName: idx_places_region
+            columns:
+              - column:
+                  name: region
+  - changeSet:
+      id: v1-waypoints
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: waypoints
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: trip_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: place_id
+                  type: varchar(36)
+              - column:
+                  name: sequence_order
+                  type: int
+              - column:
+                  name: latitude
+                  type: "double precision"
+              - column:
+                  name: longitude
+                  type: "double precision"
+  - changeSet:
+      id: v1-itineraries
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: itineraries
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: trip_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: variant_name
+                  type: varchar(128)
+              - column:
+                  name: summary
+                  type: text
+              - column:
+                  name: total_cost_per_person
+                  type: "numeric(12,2)"
+              - column:
+                  name: total_cost_group
+                  type: "numeric(12,2)"
+              - column:
+                  name: day_schedule_json
+                  type: text
+              - column:
+                  name: cost_breakdown_json
+                  type: text
+              - column:
+                  name: selected
+                  type: boolean
+                  defaultValueBoolean: false
+  - changeSet:
+      id: v1-bookings
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: bookings
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: trip_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(32)
+              - column:
+                  name: travel_start_date
+                  type: "timestamp with time zone"
+              - column:
+                  name: confirmed_at
+                  type: "timestamp with time zone"
+              - column:
+                  name: itinerary_pdf_url
+                  type: varchar(512)
+  - changeSet:
+      id: v1-booking-requests
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: booking_requests
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: booking_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: provider_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: category
+                  type: varchar(32)
+              - column:
+                  name: status
+                  type: varchar(32)
+              - column:
+                  name: offered_price
+                  type: "numeric(12,2)"
+              - column:
+                  name: sla_deadline
+                  type: "timestamp with time zone"
+              - column:
+                  name: responded_at
+                  type: "timestamp with time zone"
+  - changeSet:
+      id: v1-service-providers
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: service_providers
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: user_id
+                  type: varchar(36)
+              - column:
+                  name: business_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: category
+                  type: varchar(32)
+              - column:
+                  name: region
+                  type: varchar(128)
+              - column:
+                  name: latitude
+                  type: "double precision"
+              - column:
+                  name: longitude
+                  type: "double precision"
+              - column:
+                  name: service_radius_km
+                  type: "double precision"
+                  defaultValueNumeric: 25
+              - column:
+                  name: kyc_status
+                  type: varchar(32)
+                  defaultValue: PENDING
+              - column:
+                  name: base_price
+                  type: "numeric(12,2)"
+              - column:
+                  name: capacity
+                  type: int
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValueBoolean: true
+  - changeSet:
+      id: v1-cancellations
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: cancellations
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: booking_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reason
+                  type: text
+              - column:
+                  name: refund_policy
+                  type: varchar(255)
+              - column:
+                  name: status
+                  type: varchar(32)
+              - column:
+                  name: cancelled_at
+                  type: "timestamp with time zone"
+  - changeSet:
+      id: v1-platform-config
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: platform_config
+            columns:
+              - column:
+                  name: config_key
+                  type: varchar(64)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: config_value
+                  type: varchar(255)
+        - insert:
+            tableName: platform_config
+            columns:
+              - column:
+                  name: config_key
+                  value: commission_percent
+              - column:
+                  name: config_value
+                  value: "8"
