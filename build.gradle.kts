@@ -74,7 +74,7 @@ dependencies {
 
 	liquibaseRuntime(libs.liquibase.core)
 	liquibaseRuntime(libs.postgresql)
-	liquibaseRuntime("info.picocli:picocli:4.7.6")
+	liquibaseRuntime("info.picocli:picocli:4.7.7")
 
 	testImplementation(libs.spring.boot.starter.test)
     testImplementation(libs.spring.boot.starter.webmvc.test)
