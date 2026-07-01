@@ -10,7 +10,7 @@
     "test:full-demo": "PW_SKIP_WEBSERVER=1 PW_HEADED=1 PW_SLOW_MO=300 PW_PAUSE_MS=500 playwright test tests/full-platform-demo.spec.ts --workers=1 --max-failures=1"
   },
   "devDependencies": {
-    "@playwright/test": "^1.52.0",
+    "@playwright/test": "^1.61.1",
     "@types/node": "^22.15.0",
     "typescript": "^5.8.3"
   }
