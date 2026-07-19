@@ -6,6 +6,7 @@ package generated.jooq.tables.pojos;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 
 
 /**
@@ -29,6 +30,10 @@ public class Places implements Serializable {
     private final String ticketAuthority;
     private final String ticketBookingUrl;
     private final String ticketAvailability;
+    private final String source;
+    private final OffsetDateTime lastSyncedAt;
+    private final Boolean deprecated;
+    private final String syncStatus;
 
     public Places(Places value) {
         this.id = value.id;
@@ -44,6 +49,10 @@ public class Places implements Serializable {
         this.ticketAuthority = value.ticketAuthority;
         this.ticketBookingUrl = value.ticketBookingUrl;
         this.ticketAvailability = value.ticketAvailability;
+        this.source = value.source;
+        this.lastSyncedAt = value.lastSyncedAt;
+        this.deprecated = value.deprecated;
+        this.syncStatus = value.syncStatus;
     }
 
     public Places(
@@ -59,7 +68,11 @@ public class Places implements Serializable {
         Boolean ticketRequired,
         String ticketAuthority,
         String ticketBookingUrl,
-        String ticketAvailability
+        String ticketAvailability,
+        String source,
+        OffsetDateTime lastSyncedAt,
+        Boolean deprecated,
+        String syncStatus
     ) {
         this.id = id;
         this.name = name;
@@ -74,6 +87,10 @@ public class Places implements Serializable {
         this.ticketAuthority = ticketAuthority;
         this.ticketBookingUrl = ticketBookingUrl;
         this.ticketAvailability = ticketAvailability;
+        this.source = source;
+        this.lastSyncedAt = lastSyncedAt;
+        this.deprecated = deprecated;
+        this.syncStatus = syncStatus;
     }
 
     /**
@@ -167,6 +184,34 @@ public class Places implements Serializable {
         return this.ticketAvailability;
     }
 
+    /**
+     * Getter for <code>places.source</code>.
+     */
+    public String getSource() {
+        return this.source;
+    }
+
+    /**
+     * Getter for <code>places.last_synced_at</code>.
+     */
+    public OffsetDateTime getLastSyncedAt() {
+        return this.lastSyncedAt;
+    }
+
+    /**
+     * Getter for <code>places.deprecated</code>.
+     */
+    public Boolean getDeprecated() {
+        return this.deprecated;
+    }
+
+    /**
+     * Getter for <code>places.sync_status</code>.
+     */
+    public String getSyncStatus() {
+        return this.syncStatus;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj)
@@ -254,6 +299,30 @@ public class Places implements Serializable {
         }
         else if (!this.ticketAvailability.equals(other.ticketAvailability))
             return false;
+        if (this.source == null) {
+            if (other.source != null)
+                return false;
+        }
+        else if (!this.source.equals(other.source))
+            return false;
+        if (this.lastSyncedAt == null) {
+            if (other.lastSyncedAt != null)
+                return false;
+        }
+        else if (!this.lastSyncedAt.equals(other.lastSyncedAt))
+            return false;
+        if (this.deprecated == null) {
+            if (other.deprecated != null)
+                return false;
+        }
+        else if (!this.deprecated.equals(other.deprecated))
+            return false;
+        if (this.syncStatus == null) {
+            if (other.syncStatus != null)
+                return false;
+        }
+        else if (!this.syncStatus.equals(other.syncStatus))
+            return false;
         return true;
     }
 
@@ -274,6 +343,10 @@ public class Places implements Serializable {
         result = prime * result + ((this.ticketAuthority == null) ? 0 : this.ticketAuthority.hashCode());
         result = prime * result + ((this.ticketBookingUrl == null) ? 0 : this.ticketBookingUrl.hashCode());
         result = prime * result + ((this.ticketAvailability == null) ? 0 : this.ticketAvailability.hashCode());
+        result = prime * result + ((this.source == null) ? 0 : this.source.hashCode());
+        result = prime * result + ((this.lastSyncedAt == null) ? 0 : this.lastSyncedAt.hashCode());
+        result = prime * result + ((this.deprecated == null) ? 0 : this.deprecated.hashCode());
+        result = prime * result + ((this.syncStatus == null) ? 0 : this.syncStatus.hashCode());
         return result;
     }
 
@@ -294,6 +367,10 @@ public class Places implements Serializable {
         sb.append(", ").append(ticketAuthority);
         sb.append(", ").append(ticketBookingUrl);
         sb.append(", ").append(ticketAvailability);
+        sb.append(", ").append(source);
+        sb.append(", ").append(lastSyncedAt);
+        sb.append(", ").append(deprecated);
+        sb.append(", ").append(syncStatus);
 
         sb.append(")");
         return sb.toString();

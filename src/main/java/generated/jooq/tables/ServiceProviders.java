@@ -6,6 +6,9 @@ package generated.jooq.tables;
 
 import generated.jooq.DefaultSchema;
 import generated.jooq.Keys;
+import generated.jooq.tables.ProviderAnalytics.ProviderAnalyticsPath;
+import generated.jooq.tables.ProviderAvailability.ProviderAvailabilityPath;
+import generated.jooq.tables.ProviderCategories.ProviderCategoriesPath;
 import generated.jooq.tables.records.ServiceProvidersRecord;
 
 import java.math.BigDecimal;
@@ -13,9 +16,13 @@ import java.util.Collection;
 
 import org.jooq.Condition;
 import org.jooq.Field;
+import org.jooq.ForeignKey;
+import org.jooq.InverseForeignKey;
 import org.jooq.Name;
+import org.jooq.Path;
 import org.jooq.PlainSQL;
 import org.jooq.QueryPart;
+import org.jooq.Record;
 import org.jooq.SQL;
 import org.jooq.Schema;
 import org.jooq.Select;
@@ -115,6 +122,11 @@ public class ServiceProviders extends TableImpl<ServiceProvidersRecord> {
      */
     public final TableField<ServiceProvidersRecord, Integer> ONBOARDING_STEP = createField(DSL.name("onboarding_step"), SQLDataType.INTEGER.defaultValue(DSL.field(DSL.raw("0"), SQLDataType.INTEGER)), this, "");
 
+    /**
+     * The column <code>service_providers.categories</code>.
+     */
+    public final TableField<ServiceProvidersRecord, String[]> CATEGORIES = createField(DSL.name("categories"), SQLDataType.CLOB.array().defaultValue(DSL.field(DSL.raw("'{}'::text[]"), SQLDataType.CLOB.array())), this, "");
+
     private ServiceProviders(Name alias, Table<ServiceProvidersRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);
     }
@@ -144,6 +156,39 @@ public class ServiceProviders extends TableImpl<ServiceProvidersRecord> {
         this(DSL.name("service_providers"), null);
     }
 
+    public <O extends Record> ServiceProviders(Table<O> path, ForeignKey<O, ServiceProvidersRecord> childPath, InverseForeignKey<O, ServiceProvidersRecord> parentPath) {
+        super(path, childPath, parentPath, SERVICE_PROVIDERS);
+    }
+
+    /**
+     * A subtype implementing {@link Path} for simplified path-based joins.
+     */
+    public static class ServiceProvidersPath extends ServiceProviders implements Path<ServiceProvidersRecord> {
+
+        private static final long serialVersionUID = 1L;
+        public <O extends Record> ServiceProvidersPath(Table<O> path, ForeignKey<O, ServiceProvidersRecord> childPath, InverseForeignKey<O, ServiceProvidersRecord> parentPath) {
+            super(path, childPath, parentPath);
+        }
+        private ServiceProvidersPath(Name alias, Table<ServiceProvidersRecord> aliased) {
+            super(alias, aliased);
+        }
+
+        @Override
+        public ServiceProvidersPath as(String alias) {
+            return new ServiceProvidersPath(DSL.name(alias), this);
+        }
+
+        @Override
+        public ServiceProvidersPath as(Name alias) {
+            return new ServiceProvidersPath(alias, this);
+        }
+
+        @Override
+        public ServiceProvidersPath as(Table<?> alias) {
+            return new ServiceProvidersPath(alias.getQualifiedName(), this);
+        }
+    }
+
     @Override
     public Schema getSchema() {
         return aliased() ? null : DefaultSchema.DEFAULT_SCHEMA;
@@ -152,6 +197,45 @@ public class ServiceProviders extends TableImpl<ServiceProvidersRecord> {
     @Override
     public UniqueKey<ServiceProvidersRecord> getPrimaryKey() {
         return Keys.SERVICE_PROVIDERS_PKEY;
+    }
+
+    private transient ProviderAnalyticsPath _providerAnalytics;
+
+    /**
+     * Get the implicit to-many join path to the <code>provider_analytics</code>
+     * table
+     */
+    public ProviderAnalyticsPath providerAnalytics() {
+        if (_providerAnalytics == null)
+            _providerAnalytics = new ProviderAnalyticsPath(this, null, Keys.PROVIDER_ANALYTICS__FK_PROVIDER_ANALYTICS_PROVIDER.getInverseKey());
+
+        return _providerAnalytics;
+    }
+
+    private transient ProviderAvailabilityPath _providerAvailability;
+
+    /**
+     * Get the implicit to-many join path to the
+     * <code>provider_availability</code> table
+     */
+    public ProviderAvailabilityPath providerAvailability() {
+        if (_providerAvailability == null)
+            _providerAvailability = new ProviderAvailabilityPath(this, null, Keys.PROVIDER_AVAILABILITY__FK_PROVIDER_AVAILABILITY_PROVIDER.getInverseKey());
+
+        return _providerAvailability;
+    }
+
+    private transient ProviderCategoriesPath _providerCategories;
+
+    /**
+     * Get the implicit to-many join path to the
+     * <code>provider_categories</code> table
+     */
+    public ProviderCategoriesPath providerCategories() {
+        if (_providerCategories == null)
+            _providerCategories = new ProviderCategoriesPath(this, null, Keys.PROVIDER_CATEGORIES__FK_PROVIDER_CATEGORIES_PROVIDER.getInverseKey());
+
+        return _providerCategories;
     }
 
     @Override

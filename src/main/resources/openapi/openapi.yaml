@@ -391,7 +391,7 @@ paths:
           $ref: '#/components/responses/ResourceResponse'
 
   /api/booking-requests/{id}/counter:
-    patch:
+    post:
       operationId: bookingRequests.counter
       x-entity-schema: schemas/booking-requests.yaml
       x-operation: counter-request

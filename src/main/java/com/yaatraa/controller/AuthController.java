@@ -11,6 +11,7 @@ import com.yaatraa.util.RegionCentroidService;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -88,15 +89,18 @@ public class AuthController {
     userRepository.save(user);
 
     if (role == Role.PROVIDER) {
-      String category =
-          request.category() != null && !request.category().isBlank()
-              ? request.category().trim().toUpperCase()
-              : "STAY";
+      Set<String> categories =
+          request.categories() != null && !request.categories().isEmpty()
+              ? request.categories().stream().map(String::trim).map(String::toUpperCase).collect(java.util.stream.Collectors.toSet())
+              : java.util.Set.of("STAY");
+      // For claimable seed provider, just use first category
+      String primaryCategory = categories.iterator().next();
       var claimable =
-          serviceProviderRepository.findClaimableSeedProvider(request.region(), category);
+          serviceProviderRepository.findClaimableSeedProvider(request.region(), primaryCategory);
       if (claimable.isPresent()) {
         ServiceProvider provider = claimable.get();
         provider.setUserId(user.getId());
+        provider.setCategories(categories);
         if (request.businessName() != null && !request.businessName().isBlank()) {
           provider.setBusinessName(request.businessName().trim());
         }
@@ -108,7 +112,7 @@ public class AuthController {
                 .id(UUID.randomUUID().toString())
                 .userId(user.getId())
                 .businessName(request.businessName().trim())
-                .category(category)
+                .categories(categories)
                 .region(request.region())
                 .latitude(centroid[0])
                 .longitude(centroid[1])
@@ -117,6 +121,7 @@ public class AuthController {
                 .basePrice(BigDecimal.ZERO)
                 .capacity(10)
                 .active(false)
+                .onboardingStep(0)
                 .build();
         serviceProviderRepository.save(provider);
       }
@@ -209,7 +214,7 @@ public class AuthController {
       String providerId,
       String businessName,
       String region,
-      String category) {}
+      Set<String> categories) {}
 
   public record LoginRequest(String email, String password) {}
 

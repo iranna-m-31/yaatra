@@ -15,9 +15,10 @@ import tools.jackson.databind.ObjectMapper;
 
 @Service
 @ConditionalOnProperty(
-    prefix = "spring.ai.google.genai",
-    name = "api-key",
-    matchIfMissing = false)
+    prefix = "yaatraa.ai",
+    name = "enabled",
+    havingValue = "true",
+    matchIfMissing = true)
 public class ItineraryAiService {
 
   private final ChatClient chatClient;

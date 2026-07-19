@@ -5,10 +5,10 @@ dependencyManagement = "1.1.7"
 swaggerParser = "2.1.38"
 javapoet = "1.13.0"
 jsonSchemaValidator = "1.5.9"
-restate = "2.5.0"
+restate = "2.9.3"
 jooq = "3.20.11"
 postgresql = "42.7.8"
-springAi = "1.1.0"
+springAi = "2.0.0"
 springBootAdmin = "4.0.2"
 jackson2 = "2.18.3"
 junitJupiter = "5.11.4"
@@ -40,6 +40,7 @@ spring-boot-starter-validation = { module = "org.springframework.boot:spring-boo
 spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
 spring-boot-starter-data-redis = { module = "org.springframework.boot:spring-boot-starter-data-redis" }
 spring-boot-starter-webmvc-test = { module = "org.springframework.boot:spring-boot-starter-webmvc-test" }
+spring-boot-starter-jackson = { module = "org.springframework.boot:spring-boot-starter-json" }
 spring-security-test = { module = "org.springframework.security:spring-security-test" }
 jackson-databind = { module = "tools.jackson.core:jackson-databind" }
 jackson-yaml = { module = "tools.jackson.dataformat:jackson-dataformat-yaml" }
@@ -49,7 +50,7 @@ jooq-meta = { module = "org.jooq:jooq-meta", version.ref = "jooq" }
 jooq-codegen = { module = "org.jooq:jooq-codegen", version.ref = "jooq" }
 postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
 liquibase-core = { module = "org.liquibase:liquibase-core", version.ref = "liquibaseCore" }
-spring-ai-google-genai = { module = "org.springframework.ai:spring-ai-starter-model-google-genai", version.ref = "springAi" }
+#spring-ai-google-genai = { module = "org.springframework.ai:spring-ai-starter-model-google-genai", version.ref = "springAi" }
 restate-spring-boot = { module = "dev.restate:sdk-spring-boot-starter", version.ref = "restate" }
 restate-api-gen = { module = "dev.restate:sdk-api-gen", version.ref = "restate" }
 restate-testing = { module = "dev.restate:sdk-testing", version.ref = "restate" }
@@ -60,6 +61,7 @@ jjwt-impl = { module = "io.jsonwebtoken:jjwt-impl", version.ref = "jjwt" }
 jjwt-jackson = { module = "io.jsonwebtoken:jjwt-jackson", version.ref = "jjwt" }
 testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql", version.ref = "testcontainers" }
 testcontainers-junit = { module = "org.testcontainers:testcontainers-junit-jupiter", version.ref = "testcontainers" }
+spring-ai-openai = { module = "org.springframework.ai:spring-ai-starter-model-openai", version.ref = "springAi" }
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }

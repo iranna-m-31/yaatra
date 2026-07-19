@@ -30,6 +30,7 @@ import {
   listBookings,
   listItineraries,
   listPlaces,
+  listPlacesByRegions,
   selectItinerary
 } from '../api/client';
 import { fetchNearbyProviders, fetchRegions, RegionConfig } from '../api/regions';
@@ -173,16 +174,11 @@ export default function TravellerHome() {
       .then(async (data) => {
         if (data.regions?.length) setRegionConfigs(data.regions);
         const regionNames = (data.regions || []).map((r) => r.name);
-        const batches = await Promise.all(
-          (regionNames.length ? regionNames : ['Coorg', 'Ooty', 'Hampi', 'Mysuru']).map((name) =>
-            listPlaces(name).catch(() => ({ data: [] }))
-          )
-        );
+        const regionsToLoad = regionNames.length ? regionNames : ['Coorg', 'Ooty', 'Hampi', 'Mysuru'];
+        const res = await listPlacesByRegions(regionsToLoad).catch(() => ({ data: [] }));
         const byId = new Map<string, Place>();
-        for (const batch of batches) {
-          for (const place of batch.data || []) {
-            byId.set(place.id, place);
-          }
+        for (const place of res.data || []) {
+          byId.set(place.id, place);
         }
         setPlaces([...byId.values()]);
       })

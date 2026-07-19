@@ -43,6 +43,8 @@ dependencyManagement {
 dependencies {
     implementation("com.jsonapi.openapi:jsonapi-openapi-spring-boot-starter:$jsonapiOpenapiVersion")
 
+    implementation(libs.spring.boot.starter.webmvc)
+    implementation(libs.spring.boot.starter.jackson)
     implementation(libs.spring.boot.starter.jdbc)
     implementation(libs.spring.boot.starter.jooq) {
         exclude(group = "org.jooq")
@@ -58,7 +60,8 @@ dependencies {
     implementation(libs.spring.boot.starter.actuator)
     implementation(libs.spring.boot.admin.client)
     implementation(libs.spring.boot.starter.data.redis)
-    implementation(libs.spring.ai.google.genai)
+//    implementation(libs.spring.ai.google.genai)
+    implementation(libs.spring.ai.openai)
 
     implementation(libs.restate.spring.boot)
     annotationProcessor(libs.restate.api.gen)
@@ -72,11 +75,11 @@ dependencies {
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
 
-	liquibaseRuntime(libs.liquibase.core)
-	liquibaseRuntime(libs.postgresql)
-	liquibaseRuntime("info.picocli:picocli:4.7.6")
+    liquibaseRuntime(libs.liquibase.core)
+    liquibaseRuntime(libs.postgresql)
+    liquibaseRuntime("info.picocli:picocli:4.7.6")
 
-	testImplementation(libs.spring.boot.starter.test)
+    testImplementation(libs.spring.boot.starter.test)
     testImplementation(libs.spring.boot.starter.webmvc.test)
     testImplementation(libs.spring.security.test)
     testImplementation(libs.restate.testing)
@@ -116,8 +119,8 @@ jooq {
                     database.apply {
                         name = "org.jooq.meta.postgres.PostgresDatabase"
                         includes =
-                            "booking_requests | bookings | cancellations | itineraries | places | platform_config | service_providers | trips | users | waypoints"
-                        excludes = "databasechangelog | databasechangeloglock"
+                            "booking_requests|bookings|cancellations|itineraries|places|platform_config|provider_analytics|provider_availability|provider_categories|provider_media|provider_messages|provider_ratings|referrals|regions|seo_pages|service_providers|sitemap_urls|spatial_ref_sys|trips|users|waypoints|admin_analytics_events|admin_feature_flags|cohort_retention|dispute_evidence|dispute_messages|disputes|funnel_metrics_daily|loyalty_transactions|loyalty_wallets|ltv_metrics|funnel_metrics_daily|provider_availability|provider_categories|provider_media|provider_ratings|provider_analytics|booking_requests|bookings|cancellations|itineraries|places|platform_config|provider_availability|provider_messages|provider_categories|provider_media|provider_ratings|referrals|regions|seo_pages|service_providers|sitemap_urls|trips|users|waypoints"
+                        excludes = "databasechangelog|databasechangeloglock|geometry_columns|geography_columns|spatial_ref_sys|postgis_srs|postgis_srs_all|postgis_srs_codes|postgis_srs_search|st_dump|st_dumppoints|st_dumprings|st_dumpsegments|st_fromflatgeobuf|st_hexagongrid|st_squaregrid|st_subdivide|st_fromflatgeobuf"
                         schemata =
                             listOf(
                                 org.jooq.meta.jaxb.SchemaMappingType().apply {
@@ -218,6 +221,12 @@ tasks.withType<Test> {
     useJUnitPlatform()
     environment("MODE", "test")
     finalizedBy("jacocoTestReport")
+}
+
+tasks.named("bootRun", JavaExec::class).configure {
+    systemProperty("spring.ai.openai.api-key", System.getenv("OPENROUTER_API_KEY") ?: "")
+    systemProperty("yaatraa.ai.enabled", "true")
+    systemProperty("MODE", "local")
 }
 
 tasks.named<JacocoReport>("jacocoTestReport") {

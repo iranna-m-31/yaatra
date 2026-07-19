@@ -1,0 +1,220 @@
+databaseChangeLog:
+  - changeSet:
+      id: v18-dispute-resolution
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: disputes
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: booking_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: initiated_by
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: initiated_by_role
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reason
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: text
+              - column:
+                  name: status
+                  type: varchar(32)
+                  defaultValue: OPEN
+                  constraints:
+                    nullable: false
+              - column:
+                  name: mediator_id
+                  type: varchar(36)
+              - column:
+                  name: resolution
+                  type: text
+              - column:
+                  name: ruling
+                  type: varchar(32)
+              - column:
+                  name: refund_amount
+                  type: numeric(12,2)
+              - column:
+                  name: sla_deadline
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: resolved_at
+                  type: timestamp with time zone
+        - createIndex:
+            tableName: disputes
+            indexName: idx_disputes_booking
+            columns:
+              - column:
+                  name: booking_id
+        - createIndex:
+            tableName: disputes
+            indexName: idx_disputes_status
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            tableName: disputes
+            indexName: idx_disputes_mediator
+            columns:
+              - column:
+                  name: mediator_id
+        - createIndex:
+            tableName: disputes
+            indexName: idx_disputes_sla
+            columns:
+              - column:
+                  name: sla_deadline
+
+  - changeSet:
+      id: v18-dispute-evidence
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: dispute_evidence
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: dispute_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: uploaded_by
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_url
+                  type: varchar(512)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_type
+                  type: varchar(64)
+              - column:
+                  name: file_size
+                  type: integer
+              - column:
+                  name: description
+                  type: text
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: dispute_evidence
+            baseColumnNames: dispute_id
+            constraintName: fk_dispute_evidence_dispute
+            referencedTableName: disputes
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            tableName: dispute_evidence
+            indexName: idx_dispute_evidence_dispute
+            columns:
+              - column:
+                  name: dispute_id
+
+  - changeSet:
+      id: v18-dispute-messages
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: dispute_messages
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: dispute_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sender_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sender_role
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: dispute_messages
+            baseColumnNames: dispute_id
+            constraintName: fk_dispute_messages_dispute
+            referencedTableName: disputes
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            tableName: dispute_messages
+            indexName: idx_dispute_messages_dispute
+            columns:
+              - column:
+                  name: dispute_id
+        - createIndex:
+            tableName: dispute_messages
+            indexName: idx_dispute_messages_created
+            columns:
+              - column:
+                  name: created_at

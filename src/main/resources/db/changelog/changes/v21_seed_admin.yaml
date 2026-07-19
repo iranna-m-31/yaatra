@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: v21-seed-admin
+      author: yaatraa
+      validCheckSum: ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 0
+            sql: SELECT COUNT(*) FROM users WHERE email = 'admin@yaatraa.local'
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  value: admin-seed-001
+              - column:
+                  name: email
+                  value: admin@yaatraa.local
+              - column:
+                  name: password_hash
+                  value: $2a$10$WYQOglr9Gn99hOpUD/M1Kec3G0VjyfKTwlok5pAAfdkwsTR3jVeFO
+              - column:
+                  name: role
+                  value: ADMIN
+              - column:
+                  name: display_name
+                  value: Yaatraa Admin
+              - column:
+                  name: email_verified
+                  valueBoolean: true
+              - column:
+                  name: created_at
+                  valueComputed: CURRENT_TIMESTAMP

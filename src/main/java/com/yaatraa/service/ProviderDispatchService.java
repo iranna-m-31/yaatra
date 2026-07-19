@@ -56,23 +56,29 @@ public class ProviderDispatchService {
     serviceProviderRepository
         .findByRegionAndCategory(trip.getDestinationRegion(), "STAY", null)
         .stream()
+        .filter(p -> p.getCategories() != null && p.getCategories().contains("STAY"))
         .findFirst()
         .ifPresent(providers::add);
     serviceProviderRepository
         .findByRegionAndCategory(trip.getDestinationRegion(), "TRANSPORT", null)
         .stream()
+        .filter(p -> p.getCategories() != null && p.getCategories().contains("TRANSPORT"))
         .findFirst()
         .ifPresent(providers::add);
     if (providers.isEmpty()) {
       throw new IllegalStateException("No providers for region " + trip.getDestinationRegion());
     }
     for (ServiceProvider provider : providers) {
+      String category = "STAY";
+      if (provider.getCategories() != null && provider.getCategories().contains("TRANSPORT")) {
+        category = "TRANSPORT";
+      }
       BookingRequest request =
           BookingRequest.builder()
               .id(UUID.randomUUID().toString())
               .bookingId(bookingId)
               .providerId(provider.getId())
-              .category(provider.getCategory())
+              .category(category)
               .status("PENDING")
               .offeredPrice(provider.getBasePrice())
               .slaDeadline(Instant.now().plus(SLA))

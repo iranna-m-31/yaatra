@@ -4,31 +4,71 @@
 package generated.jooq;
 
 
+import generated.jooq.tables.AdminFeatureFlags;
 import generated.jooq.tables.BookingRequests;
 import generated.jooq.tables.Bookings;
 import generated.jooq.tables.Cancellations;
+import generated.jooq.tables.CohortRetention;
+import generated.jooq.tables.DisputeEvidence;
+import generated.jooq.tables.DisputeMessages;
+import generated.jooq.tables.Disputes;
+import generated.jooq.tables.FunnelMetricsDaily;
 import generated.jooq.tables.Itineraries;
+import generated.jooq.tables.LoyaltyTransactions;
+import generated.jooq.tables.LoyaltyWallets;
+import generated.jooq.tables.LtvMetrics;
 import generated.jooq.tables.Places;
 import generated.jooq.tables.PlatformConfig;
+import generated.jooq.tables.ProviderAnalytics;
+import generated.jooq.tables.ProviderAvailability;
+import generated.jooq.tables.ProviderCategories;
+import generated.jooq.tables.ProviderMedia;
+import generated.jooq.tables.ProviderMessages;
+import generated.jooq.tables.ProviderRatings;
+import generated.jooq.tables.Referrals;
+import generated.jooq.tables.Regions;
+import generated.jooq.tables.SeoPages;
 import generated.jooq.tables.ServiceProviders;
+import generated.jooq.tables.SitemapUrls;
 import generated.jooq.tables.Trips;
 import generated.jooq.tables.Users;
 import generated.jooq.tables.Waypoints;
+import generated.jooq.tables.records.AdminFeatureFlagsRecord;
 import generated.jooq.tables.records.BookingRequestsRecord;
 import generated.jooq.tables.records.BookingsRecord;
 import generated.jooq.tables.records.CancellationsRecord;
+import generated.jooq.tables.records.CohortRetentionRecord;
+import generated.jooq.tables.records.DisputeEvidenceRecord;
+import generated.jooq.tables.records.DisputeMessagesRecord;
+import generated.jooq.tables.records.DisputesRecord;
+import generated.jooq.tables.records.FunnelMetricsDailyRecord;
 import generated.jooq.tables.records.ItinerariesRecord;
+import generated.jooq.tables.records.LoyaltyTransactionsRecord;
+import generated.jooq.tables.records.LoyaltyWalletsRecord;
+import generated.jooq.tables.records.LtvMetricsRecord;
 import generated.jooq.tables.records.PlacesRecord;
 import generated.jooq.tables.records.PlatformConfigRecord;
+import generated.jooq.tables.records.ProviderAnalyticsRecord;
+import generated.jooq.tables.records.ProviderAvailabilityRecord;
+import generated.jooq.tables.records.ProviderCategoriesRecord;
+import generated.jooq.tables.records.ProviderMediaRecord;
+import generated.jooq.tables.records.ProviderMessagesRecord;
+import generated.jooq.tables.records.ProviderRatingsRecord;
+import generated.jooq.tables.records.ReferralsRecord;
+import generated.jooq.tables.records.RegionsRecord;
+import generated.jooq.tables.records.SeoPagesRecord;
 import generated.jooq.tables.records.ServiceProvidersRecord;
+import generated.jooq.tables.records.SitemapUrlsRecord;
 import generated.jooq.tables.records.TripsRecord;
 import generated.jooq.tables.records.UsersRecord;
 import generated.jooq.tables.records.WaypointsRecord;
 
+import org.jooq.ForeignKey;
 import org.jooq.TableField;
 import org.jooq.UniqueKey;
 import org.jooq.impl.DSL;
 import org.jooq.impl.Internal;
+import org.jooq.impl.QOM.ForeignKeyRule;
 
 
 /**
@@ -42,15 +82,48 @@ public class Keys {
     // UNIQUE and PRIMARY KEY definitions
     // -------------------------------------------------------------------------
 
+    public static final UniqueKey<AdminFeatureFlagsRecord> ADMIN_FEATURE_FLAGS_FLAG_KEY_KEY = Internal.createUniqueKey(AdminFeatureFlags.ADMIN_FEATURE_FLAGS, DSL.name("admin_feature_flags_flag_key_key"), new TableField[] { AdminFeatureFlags.ADMIN_FEATURE_FLAGS.FLAG_KEY }, true);
+    public static final UniqueKey<AdminFeatureFlagsRecord> ADMIN_FEATURE_FLAGS_PKEY = Internal.createUniqueKey(AdminFeatureFlags.ADMIN_FEATURE_FLAGS, DSL.name("admin_feature_flags_pkey"), new TableField[] { AdminFeatureFlags.ADMIN_FEATURE_FLAGS.ID }, true);
     public static final UniqueKey<BookingRequestsRecord> BOOKING_REQUESTS_PKEY = Internal.createUniqueKey(BookingRequests.BOOKING_REQUESTS, DSL.name("booking_requests_pkey"), new TableField[] { BookingRequests.BOOKING_REQUESTS.ID }, true);
     public static final UniqueKey<BookingsRecord> BOOKINGS_PKEY = Internal.createUniqueKey(Bookings.BOOKINGS, DSL.name("bookings_pkey"), new TableField[] { Bookings.BOOKINGS.ID }, true);
     public static final UniqueKey<CancellationsRecord> CANCELLATIONS_PKEY = Internal.createUniqueKey(Cancellations.CANCELLATIONS, DSL.name("cancellations_pkey"), new TableField[] { Cancellations.CANCELLATIONS.ID }, true);
+    public static final UniqueKey<CohortRetentionRecord> PK_COHORT_RETENTION = Internal.createUniqueKey(CohortRetention.COHORT_RETENTION, DSL.name("pk_cohort_retention"), new TableField[] { CohortRetention.COHORT_RETENTION.COHORT_MONTH, CohortRetention.COHORT_RETENTION.PERIOD_NUMBER, CohortRetention.COHORT_RETENTION.REGION }, true);
+    public static final UniqueKey<DisputeEvidenceRecord> DISPUTE_EVIDENCE_PKEY = Internal.createUniqueKey(DisputeEvidence.DISPUTE_EVIDENCE, DSL.name("dispute_evidence_pkey"), new TableField[] { DisputeEvidence.DISPUTE_EVIDENCE.ID }, true);
+    public static final UniqueKey<DisputeMessagesRecord> DISPUTE_MESSAGES_PKEY = Internal.createUniqueKey(DisputeMessages.DISPUTE_MESSAGES, DSL.name("dispute_messages_pkey"), new TableField[] { DisputeMessages.DISPUTE_MESSAGES.ID }, true);
+    public static final UniqueKey<DisputesRecord> DISPUTES_PKEY = Internal.createUniqueKey(Disputes.DISPUTES, DSL.name("disputes_pkey"), new TableField[] { Disputes.DISPUTES.ID }, true);
+    public static final UniqueKey<FunnelMetricsDailyRecord> PK_FUNNEL_METRICS_DAILY = Internal.createUniqueKey(FunnelMetricsDaily.FUNNEL_METRICS_DAILY, DSL.name("pk_funnel_metrics_daily"), new TableField[] { FunnelMetricsDaily.FUNNEL_METRICS_DAILY.DATE, FunnelMetricsDaily.FUNNEL_METRICS_DAILY.STAGE, FunnelMetricsDaily.FUNNEL_METRICS_DAILY.REGION }, true);
     public static final UniqueKey<ItinerariesRecord> ITINERARIES_PKEY = Internal.createUniqueKey(Itineraries.ITINERARIES, DSL.name("itineraries_pkey"), new TableField[] { Itineraries.ITINERARIES.ID }, true);
+    public static final UniqueKey<LoyaltyTransactionsRecord> LOYALTY_TRANSACTIONS_PKEY = Internal.createUniqueKey(LoyaltyTransactions.LOYALTY_TRANSACTIONS, DSL.name("loyalty_transactions_pkey"), new TableField[] { LoyaltyTransactions.LOYALTY_TRANSACTIONS.ID }, true);
+    public static final UniqueKey<LoyaltyWalletsRecord> LOYALTY_WALLETS_PKEY = Internal.createUniqueKey(LoyaltyWallets.LOYALTY_WALLETS, DSL.name("loyalty_wallets_pkey"), new TableField[] { LoyaltyWallets.LOYALTY_WALLETS.USER_ID }, true);
+    public static final UniqueKey<LtvMetricsRecord> LTV_METRICS_PKEY = Internal.createUniqueKey(LtvMetrics.LTV_METRICS, DSL.name("ltv_metrics_pkey"), new TableField[] { LtvMetrics.LTV_METRICS.PROVIDER_ID }, true);
     public static final UniqueKey<PlacesRecord> PLACES_PKEY = Internal.createUniqueKey(Places.PLACES, DSL.name("places_pkey"), new TableField[] { Places.PLACES.ID }, true);
     public static final UniqueKey<PlatformConfigRecord> PLATFORM_CONFIG_PKEY = Internal.createUniqueKey(PlatformConfig.PLATFORM_CONFIG, DSL.name("platform_config_pkey"), new TableField[] { PlatformConfig.PLATFORM_CONFIG.CONFIG_KEY }, true);
+    public static final UniqueKey<ProviderAnalyticsRecord> PK_PROVIDER_ANALYTICS = Internal.createUniqueKey(ProviderAnalytics.PROVIDER_ANALYTICS, DSL.name("pk_provider_analytics"), new TableField[] { ProviderAnalytics.PROVIDER_ANALYTICS.PROVIDER_ID, ProviderAnalytics.PROVIDER_ANALYTICS.DATE }, true);
+    public static final UniqueKey<ProviderAvailabilityRecord> PROVIDER_AVAILABILITY_PKEY = Internal.createUniqueKey(ProviderAvailability.PROVIDER_AVAILABILITY, DSL.name("provider_availability_pkey"), new TableField[] { ProviderAvailability.PROVIDER_AVAILABILITY.ID }, true);
+    public static final UniqueKey<ProviderCategoriesRecord> PK_PROVIDER_CATEGORIES = Internal.createUniqueKey(ProviderCategories.PROVIDER_CATEGORIES, DSL.name("pk_provider_categories"), new TableField[] { ProviderCategories.PROVIDER_CATEGORIES.PROVIDER_ID, ProviderCategories.PROVIDER_CATEGORIES.CATEGORY }, true);
+    public static final UniqueKey<ProviderMediaRecord> PROVIDER_MEDIA_PKEY = Internal.createUniqueKey(ProviderMedia.PROVIDER_MEDIA, DSL.name("provider_media_pkey"), new TableField[] { ProviderMedia.PROVIDER_MEDIA.ID }, true);
+    public static final UniqueKey<ProviderMessagesRecord> PROVIDER_MESSAGES_PKEY = Internal.createUniqueKey(ProviderMessages.PROVIDER_MESSAGES, DSL.name("provider_messages_pkey"), new TableField[] { ProviderMessages.PROVIDER_MESSAGES.ID }, true);
+    public static final UniqueKey<ProviderRatingsRecord> PROVIDER_RATINGS_PKEY = Internal.createUniqueKey(ProviderRatings.PROVIDER_RATINGS, DSL.name("provider_ratings_pkey"), new TableField[] { ProviderRatings.PROVIDER_RATINGS.ID }, true);
+    public static final UniqueKey<ReferralsRecord> REFERRALS_PKEY = Internal.createUniqueKey(Referrals.REFERRALS, DSL.name("referrals_pkey"), new TableField[] { Referrals.REFERRALS.ID }, true);
+    public static final UniqueKey<ReferralsRecord> REFERRALS_REFERRAL_CODE_KEY = Internal.createUniqueKey(Referrals.REFERRALS, DSL.name("referrals_referral_code_key"), new TableField[] { Referrals.REFERRALS.REFERRAL_CODE }, true);
+    public static final UniqueKey<RegionsRecord> REGIONS_PKEY = Internal.createUniqueKey(Regions.REGIONS, DSL.name("regions_pkey"), new TableField[] { Regions.REGIONS.ID }, true);
+    public static final UniqueKey<SeoPagesRecord> SEO_PAGES_PKEY = Internal.createUniqueKey(SeoPages.SEO_PAGES, DSL.name("seo_pages_pkey"), new TableField[] { SeoPages.SEO_PAGES.ID }, true);
+    public static final UniqueKey<SeoPagesRecord> SEO_PAGES_SLUG_KEY = Internal.createUniqueKey(SeoPages.SEO_PAGES, DSL.name("seo_pages_slug_key"), new TableField[] { SeoPages.SEO_PAGES.SLUG }, true);
     public static final UniqueKey<ServiceProvidersRecord> SERVICE_PROVIDERS_PKEY = Internal.createUniqueKey(ServiceProviders.SERVICE_PROVIDERS, DSL.name("service_providers_pkey"), new TableField[] { ServiceProviders.SERVICE_PROVIDERS.ID }, true);
+    public static final UniqueKey<SitemapUrlsRecord> SITEMAP_URLS_PKEY = Internal.createUniqueKey(SitemapUrls.SITEMAP_URLS, DSL.name("sitemap_urls_pkey"), new TableField[] { SitemapUrls.SITEMAP_URLS.ID }, true);
+    public static final UniqueKey<SitemapUrlsRecord> SITEMAP_URLS_URL_KEY = Internal.createUniqueKey(SitemapUrls.SITEMAP_URLS, DSL.name("sitemap_urls_url_key"), new TableField[] { SitemapUrls.SITEMAP_URLS.URL }, true);
     public static final UniqueKey<TripsRecord> TRIPS_PKEY = Internal.createUniqueKey(Trips.TRIPS, DSL.name("trips_pkey"), new TableField[] { Trips.TRIPS.ID }, true);
     public static final UniqueKey<UsersRecord> USERS_EMAIL_KEY = Internal.createUniqueKey(Users.USERS, DSL.name("users_email_key"), new TableField[] { Users.USERS.EMAIL }, true);
     public static final UniqueKey<UsersRecord> USERS_PKEY = Internal.createUniqueKey(Users.USERS, DSL.name("users_pkey"), new TableField[] { Users.USERS.ID }, true);
     public static final UniqueKey<WaypointsRecord> WAYPOINTS_PKEY = Internal.createUniqueKey(Waypoints.WAYPOINTS, DSL.name("waypoints_pkey"), new TableField[] { Waypoints.WAYPOINTS.ID }, true);
+
+    // -------------------------------------------------------------------------
+    // FOREIGN KEY definitions
+    // -------------------------------------------------------------------------
+
+    public static final ForeignKey<DisputeEvidenceRecord, DisputesRecord> DISPUTE_EVIDENCE__FK_DISPUTE_EVIDENCE_DISPUTE = Internal.createForeignKey(DisputeEvidence.DISPUTE_EVIDENCE, DSL.name("fk_dispute_evidence_dispute"), new TableField[] { DisputeEvidence.DISPUTE_EVIDENCE.DISPUTE_ID }, Keys.DISPUTES_PKEY, new TableField[] { Disputes.DISPUTES.ID }, true, ForeignKeyRule.CASCADE, ForeignKeyRule.NO_ACTION);
+    public static final ForeignKey<DisputeMessagesRecord, DisputesRecord> DISPUTE_MESSAGES__FK_DISPUTE_MESSAGES_DISPUTE = Internal.createForeignKey(DisputeMessages.DISPUTE_MESSAGES, DSL.name("fk_dispute_messages_dispute"), new TableField[] { DisputeMessages.DISPUTE_MESSAGES.DISPUTE_ID }, Keys.DISPUTES_PKEY, new TableField[] { Disputes.DISPUTES.ID }, true, ForeignKeyRule.CASCADE, ForeignKeyRule.NO_ACTION);
+    public static final ForeignKey<ProviderAnalyticsRecord, ServiceProvidersRecord> PROVIDER_ANALYTICS__FK_PROVIDER_ANALYTICS_PROVIDER = Internal.createForeignKey(ProviderAnalytics.PROVIDER_ANALYTICS, DSL.name("fk_provider_analytics_provider"), new TableField[] { ProviderAnalytics.PROVIDER_ANALYTICS.PROVIDER_ID }, Keys.SERVICE_PROVIDERS_PKEY, new TableField[] { ServiceProviders.SERVICE_PROVIDERS.ID }, true, ForeignKeyRule.CASCADE, ForeignKeyRule.NO_ACTION);
+    public static final ForeignKey<ProviderAvailabilityRecord, ServiceProvidersRecord> PROVIDER_AVAILABILITY__FK_PROVIDER_AVAILABILITY_PROVIDER = Internal.createForeignKey(ProviderAvailability.PROVIDER_AVAILABILITY, DSL.name("fk_provider_availability_provider"), new TableField[] { ProviderAvailability.PROVIDER_AVAILABILITY.PROVIDER_ID }, Keys.SERVICE_PROVIDERS_PKEY, new TableField[] { ServiceProviders.SERVICE_PROVIDERS.ID }, true, ForeignKeyRule.CASCADE, ForeignKeyRule.NO_ACTION);
+    public static final ForeignKey<ProviderCategoriesRecord, ServiceProvidersRecord> PROVIDER_CATEGORIES__FK_PROVIDER_CATEGORIES_PROVIDER = Internal.createForeignKey(ProviderCategories.PROVIDER_CATEGORIES, DSL.name("fk_provider_categories_provider"), new TableField[] { ProviderCategories.PROVIDER_CATEGORIES.PROVIDER_ID }, Keys.SERVICE_PROVIDERS_PKEY, new TableField[] { ServiceProviders.SERVICE_PROVIDERS.ID }, true, ForeignKeyRule.NO_ACTION, ForeignKeyRule.NO_ACTION);
 }

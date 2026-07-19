@@ -141,6 +141,21 @@ public class BookingRequestsRecord extends UpdatableRecordImpl<BookingRequestsRe
         return (OffsetDateTime) get(7);
     }
 
+    /**
+     * Setter for <code>booking_requests.created_at</code>.
+     */
+    public BookingRequestsRecord setCreatedAt(OffsetDateTime value) {
+        set(8, value);
+        return this;
+    }
+
+    /**
+     * Getter for <code>booking_requests.created_at</code>.
+     */
+    public OffsetDateTime getCreatedAt() {
+        return (OffsetDateTime) get(8);
+    }
+
     // -------------------------------------------------------------------------
     // Primary key information
     // -------------------------------------------------------------------------
@@ -164,7 +179,7 @@ public class BookingRequestsRecord extends UpdatableRecordImpl<BookingRequestsRe
     /**
      * Create a detached, initialised BookingRequestsRecord
      */
-    public BookingRequestsRecord(String id, String bookingId, String providerId, String category, String status, BigDecimal offeredPrice, OffsetDateTime slaDeadline, OffsetDateTime respondedAt) {
+    public BookingRequestsRecord(String id, String bookingId, String providerId, String category, String status, BigDecimal offeredPrice, OffsetDateTime slaDeadline, OffsetDateTime respondedAt, OffsetDateTime createdAt) {
         super(BookingRequests.BOOKING_REQUESTS);
 
         setId(id);
@@ -175,6 +190,7 @@ public class BookingRequestsRecord extends UpdatableRecordImpl<BookingRequestsRe
         setOfferedPrice(offeredPrice);
         setSlaDeadline(slaDeadline);
         setRespondedAt(respondedAt);
+        setCreatedAt(createdAt);
         resetTouchedOnNotNull();
     }
 
@@ -193,6 +209,7 @@ public class BookingRequestsRecord extends UpdatableRecordImpl<BookingRequestsRe
             setOfferedPrice(value.getOfferedPrice());
             setSlaDeadline(value.getSlaDeadline());
             setRespondedAt(value.getRespondedAt());
+            setCreatedAt(value.getCreatedAt());
             resetTouchedOnNotNull();
         }
     }

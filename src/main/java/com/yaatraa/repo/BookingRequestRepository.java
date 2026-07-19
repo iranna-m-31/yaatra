@@ -7,6 +7,8 @@ import com.jsonapi.openapi.context.Pagination;
 import com.yaatraa.model.BookingRequest;
 import generated.jooq.tables.records.BookingRequestsRecord;
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 import org.jooq.DSLContext;
@@ -58,6 +60,16 @@ public class BookingRequestRepository {
         .limit(JooqSupport.limit(pagination))
         .offset(JooqSupport.offset(pagination))
         .fetch(record -> RecordMappers.toBookingRequest(record.into(BOOKING_REQUESTS)));
+  }
+
+  public List<BookingRequest> findByProviderIdAndDateRange(String providerId, LocalDate startDate, LocalDate endDate) {
+    OffsetDateTime start = startDate.atStartOfDay().atZone(java.time.ZoneId.systemDefault()).toOffsetDateTime();
+    OffsetDateTime end = endDate.plusDays(1).atStartOfDay().atZone(java.time.ZoneId.systemDefault()).toOffsetDateTime();
+    return dsl.selectFrom(BOOKING_REQUESTS)
+        .where(BOOKING_REQUESTS.PROVIDER_ID.eq(providerId))
+        .and(BOOKING_REQUESTS.CREATED_AT.ge(start))
+        .and(BOOKING_REQUESTS.CREATED_AT.le(end))
+        .fetch(RecordMappers::toBookingRequest);
   }
 
   public BookingRequest save(BookingRequest request) {

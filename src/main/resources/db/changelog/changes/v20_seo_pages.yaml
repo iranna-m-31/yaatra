@@ -1,0 +1,150 @@
+databaseChangeLog:
+  - changeSet:
+      id: v20-seo-pages
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: seo_pages
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: slug
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: page_type
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: region
+                  type: varchar(64)
+              - column:
+                  name: place_id
+                  type: varchar(36)
+              - column:
+                  name: title
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: meta_description
+                  type: text
+              - column:
+                  name: meta_keywords
+                  type: varchar(500)
+              - column:
+                  name: og_title
+                  type: varchar(255)
+              - column:
+                  name: og_description
+                  type: text
+              - column:
+                  name: og_image
+                  type: varchar(512)
+              - column:
+                  name: twitter_card
+                  type: varchar(32)
+              - column:
+                  name: canonical_url
+                  type: varchar(512)
+              - column:
+                  name: structured_data
+                  type: jsonb
+              - column:
+                  name: content_html
+                  type: text
+              - column:
+                  name: status
+                  type: varchar(32)
+                  defaultValue: DRAFT
+              - column:
+                  name: published_at
+                  type: timestamp with time zone
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: seo_pages
+            indexName: idx_seo_pages_slug
+            columns:
+              - column:
+                  name: slug
+        - createIndex:
+            tableName: seo_pages
+            indexName: idx_seo_pages_type_region
+            columns:
+              - column:
+                  name: page_type
+              - column:
+                  name: region
+        - createIndex:
+            tableName: seo_pages
+            indexName: idx_seo_pages_status
+            columns:
+              - column:
+                  name: status
+
+  - changeSet:
+      id: v20-sitemap-urls
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: sitemap_urls
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: url
+                  type: varchar(512)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: change_freq
+                  type: varchar(32)
+                  defaultValue: weekly
+              - column:
+                  name: priority
+                  type: decimal(3,2)
+                  defaultValue: 0.5
+              - column:
+                  name: last_modified
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: include_in_sitemap
+                  type: boolean
+                  defaultValue: true
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: sitemap_urls
+            indexName: idx_sitemap_urls_url
+            columns:
+              - column:
+                  name: url

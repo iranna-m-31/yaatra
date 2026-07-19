@@ -27,6 +27,10 @@ test('booking workflow creates provider requests and confirms', async () => {
     const statusChip = travellerPage.getByTestId('booking-status-chip');
     await expect(statusChip).toBeVisible({ timeout: 30_000 });
 
+    // Dispatch to providers is async (via Restate). Wait for the requests to be
+    // created before asserting on them, otherwise the query races ahead of dispatch.
+    await traveller.waitForBookingRequests(2);
+
     const token = await travellerPage.evaluate(() => localStorage.getItem('yaatraa_token'));
     const bookingsRes = await travellerPage.request.get('/api/bookings?portal_id=yaatraa', {
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.api+json' }

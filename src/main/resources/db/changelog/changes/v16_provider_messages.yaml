@@ -1,0 +1,82 @@
+databaseChangeLog:
+  - changeSet:
+      id: v16-provider-messages
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: provider_messages
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: booking_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sender_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sender_role
+                  type: varchar(16)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: recipient_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: recipient_role
+                  type: varchar(16)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: timestamp
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: read
+                  type: boolean
+                  defaultValueBoolean: false
+              - column:
+                  name: reply_to_id
+                  type: varchar(36)
+        - createIndex:
+            tableName: provider_messages
+            indexName: idx_provider_messages_booking
+            columns:
+              - column:
+                  name: booking_id
+        - createIndex:
+            tableName: provider_messages
+            indexName: idx_provider_messages_recipient
+            columns:
+              - column:
+                  name: recipient_id
+              - column:
+                  name: read
+        - createIndex:
+            tableName: provider_messages
+            indexName: idx_provider_messages_sender
+            columns:
+              - column:
+                  name: sender_id
+        - createIndex:
+            tableName: provider_messages
+            indexName: idx_provider_messages_timestamp
+            columns:
+              - column:
+                  name: timestamp

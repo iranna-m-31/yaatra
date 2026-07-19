@@ -19,3 +19,27 @@ databaseChangeLog:
       file: db/changelog/changes/v9_south_india_places.yaml
   - include:
       file: db/changelog/changes/v10_regions_status_providers.yaml
+  - include:
+      file: db/changelog/changes/v11_places_sync_tracking.yaml
+  - include:
+      file: db/changelog/changes/v12_provider_categories.yaml
+  - include:
+      file: db/changelog/changes/v13_provider_availability.yaml
+  - include:
+      file: db/changelog/changes/v14_provider_analytics.yaml
+  - include:
+      file: db/changelog/changes/v15_booking_request_created_at.yaml
+  - include:
+      file: db/changelog/changes/v16_provider_messages.yaml
+  - include:
+      file: db/changelog/changes/v17_admin_analytics.yaml
+  - include:
+      file: db/changelog/changes/v18_dispute_resolution.yaml
+  - include:
+      file: db/changelog/changes/v19_referral_loyalty.yaml
+  - include:
+      file: db/changelog/changes/v20_seo_pages.yaml
+  - include:
+      file: db/changelog/changes/v21_seed_admin.yaml
+  - include:
+      file: db/changelog/changes/v22_update_admin_password.yaml

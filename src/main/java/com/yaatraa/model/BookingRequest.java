@@ -20,4 +20,5 @@ public class BookingRequest {
   private BigDecimal offeredPrice;
   private Instant slaDeadline;
   private Instant respondedAt;
+  private Instant createdAt;
 }

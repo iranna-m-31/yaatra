@@ -58,7 +58,7 @@ public class ServiceProviderServiceImpl implements ServiceProviderService {
             .orElseThrow(
                 () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Provider not found"));
     if (entity.getBusinessName() != null) existing.setBusinessName(entity.getBusinessName());
-    if (entity.getCategory() != null) existing.setCategory(entity.getCategory());
+    if (entity.getCategories() != null) existing.setCategories(entity.getCategories());
     if (entity.getRegion() != null) existing.setRegion(entity.getRegion());
     if (entity.getLatitude() != null) existing.setLatitude(entity.getLatitude());
     if (entity.getLongitude() != null) existing.setLongitude(entity.getLongitude());

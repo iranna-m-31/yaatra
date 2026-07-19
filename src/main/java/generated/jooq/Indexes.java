@@ -4,7 +4,23 @@
 package generated.jooq;
 
 
+import generated.jooq.tables.AdminFeatureFlags;
+import generated.jooq.tables.CohortRetention;
+import generated.jooq.tables.DisputeEvidence;
+import generated.jooq.tables.DisputeMessages;
+import generated.jooq.tables.Disputes;
+import generated.jooq.tables.FunnelMetricsDaily;
+import generated.jooq.tables.LoyaltyTransactions;
+import generated.jooq.tables.LoyaltyWallets;
+import generated.jooq.tables.LtvMetrics;
 import generated.jooq.tables.Places;
+import generated.jooq.tables.ProviderAnalytics;
+import generated.jooq.tables.ProviderAvailability;
+import generated.jooq.tables.ProviderCategories;
+import generated.jooq.tables.ProviderMessages;
+import generated.jooq.tables.Referrals;
+import generated.jooq.tables.SeoPages;
+import generated.jooq.tables.SitemapUrls;
 
 import org.jooq.Index;
 import org.jooq.OrderField;
@@ -22,5 +38,34 @@ public class Indexes {
     // INDEX definitions
     // -------------------------------------------------------------------------
 
+    public static final Index IDX_COHORT_MONTH_REGION = Internal.createIndex(DSL.name("idx_cohort_month_region"), CohortRetention.COHORT_RETENTION, new OrderField[] { CohortRetention.COHORT_RETENTION.COHORT_MONTH, CohortRetention.COHORT_RETENTION.REGION }, false);
+    public static final Index IDX_DISPUTE_EVIDENCE_DISPUTE = Internal.createIndex(DSL.name("idx_dispute_evidence_dispute"), DisputeEvidence.DISPUTE_EVIDENCE, new OrderField[] { DisputeEvidence.DISPUTE_EVIDENCE.DISPUTE_ID }, false);
+    public static final Index IDX_DISPUTE_MESSAGES_CREATED = Internal.createIndex(DSL.name("idx_dispute_messages_created"), DisputeMessages.DISPUTE_MESSAGES, new OrderField[] { DisputeMessages.DISPUTE_MESSAGES.CREATED_AT }, false);
+    public static final Index IDX_DISPUTE_MESSAGES_DISPUTE = Internal.createIndex(DSL.name("idx_dispute_messages_dispute"), DisputeMessages.DISPUTE_MESSAGES, new OrderField[] { DisputeMessages.DISPUTE_MESSAGES.DISPUTE_ID }, false);
+    public static final Index IDX_DISPUTES_BOOKING = Internal.createIndex(DSL.name("idx_disputes_booking"), Disputes.DISPUTES, new OrderField[] { Disputes.DISPUTES.BOOKING_ID }, false);
+    public static final Index IDX_DISPUTES_MEDIATOR = Internal.createIndex(DSL.name("idx_disputes_mediator"), Disputes.DISPUTES, new OrderField[] { Disputes.DISPUTES.MEDIATOR_ID }, false);
+    public static final Index IDX_DISPUTES_SLA = Internal.createIndex(DSL.name("idx_disputes_sla"), Disputes.DISPUTES, new OrderField[] { Disputes.DISPUTES.SLA_DEADLINE }, false);
+    public static final Index IDX_DISPUTES_STATUS = Internal.createIndex(DSL.name("idx_disputes_status"), Disputes.DISPUTES, new OrderField[] { Disputes.DISPUTES.STATUS }, false);
+    public static final Index IDX_FEATURE_FLAGS_KEY = Internal.createIndex(DSL.name("idx_feature_flags_key"), AdminFeatureFlags.ADMIN_FEATURE_FLAGS, new OrderField[] { AdminFeatureFlags.ADMIN_FEATURE_FLAGS.FLAG_KEY }, false);
+    public static final Index IDX_FUNNEL_DATE_REGION = Internal.createIndex(DSL.name("idx_funnel_date_region"), FunnelMetricsDaily.FUNNEL_METRICS_DAILY, new OrderField[] { FunnelMetricsDaily.FUNNEL_METRICS_DAILY.DATE, FunnelMetricsDaily.FUNNEL_METRICS_DAILY.REGION }, false);
+    public static final Index IDX_LOYALTY_TRANSACTIONS_USER = Internal.createIndex(DSL.name("idx_loyalty_transactions_user"), LoyaltyTransactions.LOYALTY_TRANSACTIONS, new OrderField[] { LoyaltyTransactions.LOYALTY_TRANSACTIONS.USER_ID, LoyaltyTransactions.LOYALTY_TRANSACTIONS.CREATED_AT }, false);
+    public static final Index IDX_LOYALTY_WALLETS_TIER = Internal.createIndex(DSL.name("idx_loyalty_wallets_tier"), LoyaltyWallets.LOYALTY_WALLETS, new OrderField[] { LoyaltyWallets.LOYALTY_WALLETS.TIER }, false);
+    public static final Index IDX_LTV_PROVIDER = Internal.createIndex(DSL.name("idx_ltv_provider"), LtvMetrics.LTV_METRICS, new OrderField[] { LtvMetrics.LTV_METRICS.PROVIDER_ID }, false);
     public static final Index IDX_PLACES_REGION = Internal.createIndex(DSL.name("idx_places_region"), Places.PLACES, new OrderField[] { Places.PLACES.REGION }, false);
+    public static final Index IDX_PLACES_REGION_DEPRECATED = Internal.createIndex(DSL.name("idx_places_region_deprecated"), Places.PLACES, new OrderField[] { Places.PLACES.REGION, Places.PLACES.DEPRECATED }, false);
+    public static final Index IDX_PLACES_SYNC_STATUS = Internal.createIndex(DSL.name("idx_places_sync_status"), Places.PLACES, new OrderField[] { Places.PLACES.SYNC_STATUS }, false);
+    public static final Index IDX_PROVIDER_ANALYTICS_DATE = Internal.createIndex(DSL.name("idx_provider_analytics_date"), ProviderAnalytics.PROVIDER_ANALYTICS, new OrderField[] { ProviderAnalytics.PROVIDER_ANALYTICS.DATE }, false);
+    public static final Index IDX_PROVIDER_ANALYTICS_PROVIDER_DATE = Internal.createIndex(DSL.name("idx_provider_analytics_provider_date"), ProviderAnalytics.PROVIDER_ANALYTICS, new OrderField[] { ProviderAnalytics.PROVIDER_ANALYTICS.PROVIDER_ID, ProviderAnalytics.PROVIDER_ANALYTICS.DATE }, false);
+    public static final Index IDX_PROVIDER_AVAILABILITY_PROVIDER_DATE = Internal.createIndex(DSL.name("idx_provider_availability_provider_date"), ProviderAvailability.PROVIDER_AVAILABILITY, new OrderField[] { ProviderAvailability.PROVIDER_AVAILABILITY.PROVIDER_ID, ProviderAvailability.PROVIDER_AVAILABILITY.DATE }, false);
+    public static final Index IDX_PROVIDER_CATEGORIES_CATEGORY = Internal.createIndex(DSL.name("idx_provider_categories_category"), ProviderCategories.PROVIDER_CATEGORIES, new OrderField[] { ProviderCategories.PROVIDER_CATEGORIES.CATEGORY }, false);
+    public static final Index IDX_PROVIDER_MESSAGES_BOOKING = Internal.createIndex(DSL.name("idx_provider_messages_booking"), ProviderMessages.PROVIDER_MESSAGES, new OrderField[] { ProviderMessages.PROVIDER_MESSAGES.BOOKING_ID }, false);
+    public static final Index IDX_PROVIDER_MESSAGES_RECIPIENT = Internal.createIndex(DSL.name("idx_provider_messages_recipient"), ProviderMessages.PROVIDER_MESSAGES, new OrderField[] { ProviderMessages.PROVIDER_MESSAGES.RECIPIENT_ID, ProviderMessages.PROVIDER_MESSAGES.READ }, false);
+    public static final Index IDX_PROVIDER_MESSAGES_SENDER = Internal.createIndex(DSL.name("idx_provider_messages_sender"), ProviderMessages.PROVIDER_MESSAGES, new OrderField[] { ProviderMessages.PROVIDER_MESSAGES.SENDER_ID }, false);
+    public static final Index IDX_REFERRALS_CODE = Internal.createIndex(DSL.name("idx_referrals_code"), Referrals.REFERRALS, new OrderField[] { Referrals.REFERRALS.REFERRAL_CODE }, false);
+    public static final Index IDX_REFERRALS_REFEREE = Internal.createIndex(DSL.name("idx_referrals_referee"), Referrals.REFERRALS, new OrderField[] { Referrals.REFERRALS.REFEREE_ID }, false);
+    public static final Index IDX_REFERRALS_REFERRER = Internal.createIndex(DSL.name("idx_referrals_referrer"), Referrals.REFERRALS, new OrderField[] { Referrals.REFERRALS.REFERRER_ID }, false);
+    public static final Index IDX_SEO_PAGES_SLUG = Internal.createIndex(DSL.name("idx_seo_pages_slug"), SeoPages.SEO_PAGES, new OrderField[] { SeoPages.SEO_PAGES.SLUG }, false);
+    public static final Index IDX_SEO_PAGES_STATUS = Internal.createIndex(DSL.name("idx_seo_pages_status"), SeoPages.SEO_PAGES, new OrderField[] { SeoPages.SEO_PAGES.STATUS }, false);
+    public static final Index IDX_SEO_PAGES_TYPE_REGION = Internal.createIndex(DSL.name("idx_seo_pages_type_region"), SeoPages.SEO_PAGES, new OrderField[] { SeoPages.SEO_PAGES.PAGE_TYPE, SeoPages.SEO_PAGES.REGION }, false);
+    public static final Index IDX_SITEMAP_URLS_URL = Internal.createIndex(DSL.name("idx_sitemap_urls_url"), SitemapUrls.SITEMAP_URLS, new OrderField[] { SitemapUrls.SITEMAP_URLS.URL }, false);
 }

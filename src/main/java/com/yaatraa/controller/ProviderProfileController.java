@@ -57,7 +57,7 @@ public class ProviderProfileController {
         Map.of(
             "id", provider.getId(),
             "businessName", provider.getBusinessName(),
-            "category", provider.getCategory(),
+            "categories", provider.getCategories(),
             "region", provider.getRegion(),
             "kycStatus", provider.getKycStatus(),
             "active", provider.isActive(),

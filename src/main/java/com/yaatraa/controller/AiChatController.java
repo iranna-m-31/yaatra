@@ -4,6 +4,7 @@ import com.yaatraa.service.LocalAiAssistantService;
 import java.util.Map;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,14 +18,20 @@ public class AiChatController {
 
   private final ChatClient chatClient;
   private final LocalAiAssistantService localAiAssistant;
+  private final boolean enabled;
 
   public AiChatController(
       @Value("${yaatraa.ai.enabled:true}") boolean enabled,
       org.springframework.beans.factory.ObjectProvider<ChatModel> chatModelProvider,
       LocalAiAssistantService localAiAssistant) {
+    this.enabled = enabled;
     this.localAiAssistant = localAiAssistant;
     ChatModel chatModel = chatModelProvider.getIfAvailable();
-    this.chatClient = enabled && chatModel != null ? ChatClient.builder(chatModel).build() : null;
+    if (enabled && chatModel != null) {
+      this.chatClient = ChatClient.builder(chatModel).build();
+    } else {
+      this.chatClient = null;
+    }
   }
 
   @PostMapping("/chat")

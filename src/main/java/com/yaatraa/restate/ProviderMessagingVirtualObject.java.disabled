@@ -1,0 +1,128 @@
+package com.yaatraa.restate;
+
+import com.yaatraa.model.ProviderMessage;
+import dev.restate.sdk.ObjectContext;
+import dev.restate.sdk.annotation.Handler;
+import dev.restate.sdk.annotation.Shared;
+import dev.restate.sdk.annotation.VirtualObject;
+import dev.restate.sdk.springboot.RestateVirtualObject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Component
+@RestateVirtualObject
+@VirtualObject(name = "provider-messaging")
+public class ProviderMessagingVirtualObject {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(ProviderMessagingVirtualObject.class);
+
+    private static final String MESSAGES_KEY = "messages";
+    private static final String UNREAD_COUNT_KEY = "unreadCount";
+
+    @Handler
+    public void sendMessage(ObjectContext ctx, SendMessageRequest request) {
+        String messageId = UUID.randomUUID().toString();
+        Instant now = Instant.now();
+
+        // Use a composite key: bookingId:direction (provider->traveller or traveller->provider)
+        String conversationKey = request.bookingId() + ":" + request.senderRole() + "->" + request.recipientRole();
+
+        ctx.run("send-message-" + messageId, () -> {
+            // Store message in virtual object state
+            List<ProviderMessage> messages = ctx.get(MESSAGES_KEY, List.class).orElse(new ArrayList<>());
+
+            ProviderMessage message = ProviderMessage.builder()
+                .id(messageId)
+                .bookingId(request.bookingId())
+                .senderId(request.senderId())
+                .senderRole(request.senderRole())
+                .recipientId(request.recipientId())
+                .recipientRole(request.recipientRole())
+                .content(request.content())
+                .timestamp(now)
+                .read(false)
+                .build();
+
+            messages.add(message);
+            ctx.set(MESSAGES_KEY, messages);
+
+            // Increment unread count for recipient
+            Integer unreadCount = ctx.get(UNREAD_COUNT_KEY, Integer.class).orElse(0);
+            ctx.set(UNREAD_COUNT_KEY, unreadCount + 1);
+
+            LOGGER.info("Message sent in conversation {}: {}", conversationKey, messageId);
+        });
+    }
+
+    @Handler
+    public List<ProviderMessage> getMessages(ObjectContext ctx, String conversationKey) {
+        // The conversation key format: bookingId:senderRole->recipientRole
+        // We need to fetch messages for both directions of the conversation
+        String[] parts = conversationKey.split(":");
+        if (parts.length != 2) return new ArrayList<>();
+
+        String bookingId = parts[0];
+        String[] roles = parts[1].split("->");
+        if (roles.length != 2) return new ArrayList<>();
+
+        String direction1 = roles[0] + "->" + roles[1];
+        String direction2 = roles[1] + "->" + roles[0];
+
+        List<ProviderMessage> messages1 = ctx.get(MESSAGES_KEY + "_" + bookingId + "_" + direction1, List.class).orElse(new ArrayList<>());
+        List<ProviderMessage> messages2 = ctx.get(MESSAGES_KEY + "_" + bookingId + "_" + direction2, List.class).orElse(new ArrayList<>());
+
+        List<ProviderMessage> allMessages = new ArrayList<>();
+        allMessages.addAll(messages1);
+        allMessages.addAll(messages2);
+
+        // Sort by timestamp
+        allMessages.sort((m1, m2) -> m1.getTimestamp().compareTo(m2.getTimestamp()));
+
+        return allMessages;
+    }
+
+    @Handler
+    public void markAsRead(ObjectContext ctx, MarkAsReadRequest request) {
+        ctx.run("mark-as-read-" + request.messageId(), () -> {
+            List<ProviderMessage> messages = ctx.get(MESSAGES_KEY, List.class).orElse(new ArrayList<>());
+            for (ProviderMessage message : messages) {
+                if (message.getId().equals(request.messageId())) {
+                    if (!message.isRead()) {
+                        message.setRead(true);
+                        Integer unreadCount = ctx.get(UNREAD_COUNT_KEY, Integer.class).orElse(0);
+                        if (unreadCount > 0) {
+                            ctx.set(UNREAD_COUNT_KEY, unreadCount - 1);
+                        }
+                    }
+                    break;
+                }
+            }
+            ctx.set(MESSAGES_KEY, messages);
+        });
+    }
+
+    @Shared
+    public Integer getUnreadCount(ObjectContext ctx, String conversationKey) {
+        return ctx.get(UNREAD_COUNT_KEY, Integer.class).orElse(0);
+    }
+
+    // Request/Response records
+    public record SendMessageRequest(
+        String bookingId,
+        String senderId,
+        String senderRole,
+        String recipientId,
+        String recipientRole,
+        String content
+    ) {}
+
+    public record MarkAsReadRequest(
+        String messageId
+    ) {}
+}

@@ -1,0 +1,73 @@
+databaseChangeLog:
+  - changeSet:
+      id: v14-provider-analytics
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: provider_analytics
+            columns:
+              - column:
+                  name: provider_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: date
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: total_bookings
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: completed_bookings
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: cancelled_bookings
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: total_revenue
+                  type: numeric(12,2)
+                  defaultValue: 0
+              - column:
+                  name: avg_response_time_minutes
+                  type: integer
+              - column:
+                  name: avg_rating
+                  type: numeric(3,2)
+              - column:
+                  name: created_at
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+        - addPrimaryKey:
+            tableName: provider_analytics
+            columnNames: provider_id, date
+            constraintName: pk_provider_analytics
+        - addForeignKeyConstraint:
+            baseTableName: provider_analytics
+            baseColumnNames: provider_id
+            constraintName: fk_provider_analytics_provider
+            referencedTableName: service_providers
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            tableName: provider_analytics
+            indexName: idx_provider_analytics_provider_date
+            columns:
+              - column:
+                  name: provider_id
+              - column:
+                  name: date
+        - createIndex:
+            tableName: provider_analytics
+            indexName: idx_provider_analytics_date
+            columns:
+              - column:
+                  name: date

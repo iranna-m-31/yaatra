@@ -215,6 +215,21 @@ public class ServiceProvidersRecord extends UpdatableRecordImpl<ServiceProviders
         return (Integer) get(12);
     }
 
+    /**
+     * Setter for <code>service_providers.categories</code>.
+     */
+    public ServiceProvidersRecord setCategories(String[] value) {
+        set(13, value);
+        return this;
+    }
+
+    /**
+     * Getter for <code>service_providers.categories</code>.
+     */
+    public String[] getCategories() {
+        return (String[]) get(13);
+    }
+
     // -------------------------------------------------------------------------
     // Primary key information
     // -------------------------------------------------------------------------
@@ -238,7 +253,7 @@ public class ServiceProvidersRecord extends UpdatableRecordImpl<ServiceProviders
     /**
      * Create a detached, initialised ServiceProvidersRecord
      */
-    public ServiceProvidersRecord(String id, String userId, String businessName, String category, String region, Double latitude, Double longitude, Double serviceRadiusKm, String kycStatus, BigDecimal basePrice, Integer capacity, Boolean active, Integer onboardingStep) {
+    public ServiceProvidersRecord(String id, String userId, String businessName, String category, String region, Double latitude, Double longitude, Double serviceRadiusKm, String kycStatus, BigDecimal basePrice, Integer capacity, Boolean active, Integer onboardingStep, String[] categories) {
         super(ServiceProviders.SERVICE_PROVIDERS);
 
         setId(id);
@@ -254,6 +269,7 @@ public class ServiceProvidersRecord extends UpdatableRecordImpl<ServiceProviders
         setCapacity(capacity);
         setActive(active);
         setOnboardingStep(onboardingStep);
+        setCategories(categories);
         resetTouchedOnNotNull();
     }
 
@@ -277,6 +293,7 @@ public class ServiceProvidersRecord extends UpdatableRecordImpl<ServiceProviders
             setCapacity(value.getCapacity());
             setActive(value.getActive());
             setOnboardingStep(value.getOnboardingStep());
+            setCategories(value.getCategories());
             resetTouchedOnNotNull();
         }
     }
