@@ -6,6 +6,7 @@ package generated.jooq.tables.pojos;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.util.Arrays;
 
 
 /**
@@ -29,6 +30,7 @@ public class ServiceProviders implements Serializable {
     private final Integer capacity;
     private final Boolean active;
     private final Integer onboardingStep;
+    private final String[] categories;
 
     public ServiceProviders(ServiceProviders value) {
         this.id = value.id;
@@ -44,6 +46,7 @@ public class ServiceProviders implements Serializable {
         this.capacity = value.capacity;
         this.active = value.active;
         this.onboardingStep = value.onboardingStep;
+        this.categories = value.categories;
     }
 
     public ServiceProviders(
@@ -59,7 +62,8 @@ public class ServiceProviders implements Serializable {
         BigDecimal basePrice,
         Integer capacity,
         Boolean active,
-        Integer onboardingStep
+        Integer onboardingStep,
+        String[] categories
     ) {
         this.id = id;
         this.userId = userId;
@@ -74,6 +78,7 @@ public class ServiceProviders implements Serializable {
         this.capacity = capacity;
         this.active = active;
         this.onboardingStep = onboardingStep;
+        this.categories = categories;
     }
 
     /**
@@ -167,6 +172,13 @@ public class ServiceProviders implements Serializable {
         return this.onboardingStep;
     }
 
+    /**
+     * Getter for <code>service_providers.categories</code>.
+     */
+    public String[] getCategories() {
+        return this.categories;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj)
@@ -254,6 +266,12 @@ public class ServiceProviders implements Serializable {
         }
         else if (!this.onboardingStep.equals(other.onboardingStep))
             return false;
+        if (this.categories == null) {
+            if (other.categories != null)
+                return false;
+        }
+        else if (!Arrays.deepEquals(this.categories, other.categories))
+            return false;
         return true;
     }
 
@@ -274,6 +292,7 @@ public class ServiceProviders implements Serializable {
         result = prime * result + ((this.capacity == null) ? 0 : this.capacity.hashCode());
         result = prime * result + ((this.active == null) ? 0 : this.active.hashCode());
         result = prime * result + ((this.onboardingStep == null) ? 0 : this.onboardingStep.hashCode());
+        result = prime * result + ((this.categories == null) ? 0 : Arrays.deepHashCode(this.categories));
         return result;
     }
 
@@ -294,6 +313,7 @@ public class ServiceProviders implements Serializable {
         sb.append(", ").append(capacity);
         sb.append(", ").append(active);
         sb.append(", ").append(onboardingStep);
+        sb.append(", ").append(Arrays.deepToString(categories));
 
         sb.append(")");
         return sb.toString();

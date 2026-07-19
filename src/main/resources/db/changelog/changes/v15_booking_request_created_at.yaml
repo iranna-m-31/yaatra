@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: v15-booking-request-created-at
+      author: yaatraa
+      changes:
+        - addColumn:
+            tableName: booking_requests
+            columns:
+              - column:
+                  name: created_at
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false

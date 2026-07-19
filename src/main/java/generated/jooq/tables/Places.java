@@ -10,6 +10,7 @@ import generated.jooq.Keys;
 import generated.jooq.tables.records.PlacesRecord;
 
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -119,6 +120,26 @@ public class Places extends TableImpl<PlacesRecord> {
      */
     public final TableField<PlacesRecord, String> TICKET_AVAILABILITY = createField(DSL.name("ticket_availability"), SQLDataType.VARCHAR(32).defaultValue(DSL.field(DSL.raw("'NOT_APPLICABLE'::character varying"), SQLDataType.VARCHAR)), this, "");
 
+    /**
+     * The column <code>places.source</code>.
+     */
+    public final TableField<PlacesRecord, String> SOURCE = createField(DSL.name("source"), SQLDataType.VARCHAR(32).nullable(false).defaultValue(DSL.field(DSL.raw("'SEED'::character varying"), SQLDataType.VARCHAR)), this, "");
+
+    /**
+     * The column <code>places.last_synced_at</code>.
+     */
+    public final TableField<PlacesRecord, OffsetDateTime> LAST_SYNCED_AT = createField(DSL.name("last_synced_at"), SQLDataType.TIMESTAMPWITHTIMEZONE(6), this, "");
+
+    /**
+     * The column <code>places.deprecated</code>.
+     */
+    public final TableField<PlacesRecord, Boolean> DEPRECATED = createField(DSL.name("deprecated"), SQLDataType.BOOLEAN.nullable(false).defaultValue(DSL.field(DSL.raw("false"), SQLDataType.BOOLEAN)), this, "");
+
+    /**
+     * The column <code>places.sync_status</code>.
+     */
+    public final TableField<PlacesRecord, String> SYNC_STATUS = createField(DSL.name("sync_status"), SQLDataType.VARCHAR(16).nullable(false).defaultValue(DSL.field(DSL.raw("'ACTIVE'::character varying"), SQLDataType.VARCHAR)), this, "");
+
     private Places(Name alias, Table<PlacesRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);
     }
@@ -155,7 +176,7 @@ public class Places extends TableImpl<PlacesRecord> {
 
     @Override
     public List<Index> getIndexes() {
-        return Arrays.asList(Indexes.IDX_PLACES_REGION);
+        return Arrays.asList(Indexes.IDX_PLACES_REGION, Indexes.IDX_PLACES_REGION_DEPRECATED, Indexes.IDX_PLACES_SYNC_STATUS);
     }
 
     @Override

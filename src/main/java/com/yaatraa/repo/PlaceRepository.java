@@ -6,6 +6,7 @@ import com.jsonapi.openapi.context.Pagination;
 import com.yaatraa.model.Place;
 import generated.jooq.tables.records.PlacesRecord;
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 import org.jooq.DSLContext;
@@ -26,6 +27,18 @@ public class PlaceRepository {
 
   public List<Place> findAll(Pagination pagination) {
     return dsl.selectFrom(PLACES)
+        .orderBy(PLACES.REGION.asc(), PLACES.NAME.asc())
+        .limit(JooqSupport.limit(pagination))
+        .offset(JooqSupport.offset(pagination))
+        .fetch(RecordMappers::toPlace);
+  }
+
+  public List<Place> findByRegions(List<String> regions, Pagination pagination) {
+    if (regions == null || regions.isEmpty()) {
+      return List.of();
+    }
+    return dsl.selectFrom(PLACES)
+        .where(PLACES.REGION.in(regions))
         .orderBy(PLACES.REGION.asc(), PLACES.NAME.asc())
         .limit(JooqSupport.limit(pagination))
         .offset(JooqSupport.offset(pagination))
@@ -83,6 +96,10 @@ public class PlaceRepository {
           .set(PLACES.TICKET_AUTHORITY, place.getTicketAuthority())
           .set(PLACES.TICKET_BOOKING_URL, place.getTicketBookingUrl())
           .set(PLACES.TICKET_AVAILABILITY, place.getTicketAvailability())
+          .set(PLACES.SOURCE, place.getSource())
+          .set(PLACES.LAST_SYNCED_AT, place.getLastSyncedAt())
+          .set(PLACES.DEPRECATED, place.getDeprecated() != null ? place.getDeprecated() : false)
+          .set(PLACES.SYNC_STATUS, place.getSyncStatus())
           .where(PLACES.ID.eq(place.getId()))
           .execute();
     } else {
@@ -101,6 +118,10 @@ public class PlaceRepository {
       record.setTicketBookingUrl(place.getTicketBookingUrl());
       record.setTicketAvailability(
           place.getTicketAvailability() != null ? place.getTicketAvailability() : "NOT_APPLICABLE");
+      record.setSource(place.getSource());
+      record.setLastSyncedAt(place.getLastSyncedAt());
+      record.setDeprecated(place.getDeprecated() != null ? place.getDeprecated() : false);
+      record.setSyncStatus(place.getSyncStatus());
       record.insert();
     }
     return place;

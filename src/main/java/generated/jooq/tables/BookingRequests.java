@@ -91,6 +91,11 @@ public class BookingRequests extends TableImpl<BookingRequestsRecord> {
      */
     public final TableField<BookingRequestsRecord, OffsetDateTime> RESPONDED_AT = createField(DSL.name("responded_at"), SQLDataType.TIMESTAMPWITHTIMEZONE(6), this, "");
 
+    /**
+     * The column <code>booking_requests.created_at</code>.
+     */
+    public final TableField<BookingRequestsRecord, OffsetDateTime> CREATED_AT = createField(DSL.name("created_at"), SQLDataType.TIMESTAMPWITHTIMEZONE(6).nullable(false).defaultValue(DSL.field(DSL.raw("now()"), SQLDataType.TIMESTAMPWITHTIMEZONE)), this, "");
+
     private BookingRequests(Name alias, Table<BookingRequestsRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);
     }

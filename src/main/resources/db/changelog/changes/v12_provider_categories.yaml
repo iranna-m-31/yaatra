@@ -1,0 +1,50 @@
+databaseChangeLog:
+  - changeSet:
+      id: v12-provider-categories
+      author: yaatraa
+      changes:
+        - addColumn:
+            tableName: service_providers
+            columns:
+              - column:
+                  name: categories
+                  type: "text[]"
+                  defaultValue: '{}'
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: provider_categories
+            columns:
+              - column:
+                  name: provider_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: category
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: provider_categories
+            columnNames: provider_id, category
+            constraintName: pk_provider_categories
+        - addForeignKeyConstraint:
+            baseTableName: provider_categories
+            baseColumnNames: provider_id
+            constraintName: fk_provider_categories_provider
+            referencedTableName: service_providers
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            tableName: provider_categories
+            indexName: idx_provider_categories_category
+            columns:
+              - column:
+                  name: category

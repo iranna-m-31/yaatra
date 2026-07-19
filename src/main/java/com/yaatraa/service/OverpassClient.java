@@ -31,10 +31,15 @@ public class OverpassClient {
         out body 20;
         """
             .formatted(amenityFilter, radiusMeters, lat, lon);
+
     try {
-      return restClient.post().body(query).retrieve().body(JsonNode.class);
+      return executeQuery(query);
     } catch (Exception e) {
       return null;
     }
+  }
+
+  private JsonNode executeQuery(String query) {
+    return restClient.post().body(query).retrieve().body(JsonNode.class);
   }
 }

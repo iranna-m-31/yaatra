@@ -1,6 +1,7 @@
 package com.yaatraa.model;
 
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -24,4 +25,8 @@ public class Place {
   private String ticketAuthority;
   private String ticketBookingUrl;
   private String ticketAvailability;
+  private String source;
+  private OffsetDateTime lastSyncedAt;
+  private Boolean deprecated;
+  private String syncStatus;
 }

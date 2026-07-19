@@ -1,0 +1,43 @@
+databaseChangeLog:
+  - changeSet:
+      id: v11-places-sync-tracking
+      author: yaatraa
+      changes:
+        - addColumn:
+            tableName: places
+            columns:
+              - column:
+                  name: source
+                  type: varchar(32)
+                  defaultValue: "SEED"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_synced_at
+                  type: "timestamp with time zone"
+              - column:
+                  name: deprecated
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sync_status
+                  type: varchar(16)
+                  defaultValue: "ACTIVE"
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: places
+            indexName: idx_places_region_deprecated
+            columns:
+              - column:
+                  name: region
+              - column:
+                  name: deprecated
+        - createIndex:
+            tableName: places
+            indexName: idx_places_sync_status
+            columns:
+              - column:
+                  name: sync_status

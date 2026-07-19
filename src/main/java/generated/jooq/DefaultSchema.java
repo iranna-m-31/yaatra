@@ -4,13 +4,32 @@
 package generated.jooq;
 
 
+import generated.jooq.tables.AdminFeatureFlags;
 import generated.jooq.tables.BookingRequests;
 import generated.jooq.tables.Bookings;
 import generated.jooq.tables.Cancellations;
+import generated.jooq.tables.CohortRetention;
+import generated.jooq.tables.DisputeEvidence;
+import generated.jooq.tables.DisputeMessages;
+import generated.jooq.tables.Disputes;
+import generated.jooq.tables.FunnelMetricsDaily;
 import generated.jooq.tables.Itineraries;
+import generated.jooq.tables.LoyaltyTransactions;
+import generated.jooq.tables.LoyaltyWallets;
+import generated.jooq.tables.LtvMetrics;
 import generated.jooq.tables.Places;
 import generated.jooq.tables.PlatformConfig;
+import generated.jooq.tables.ProviderAnalytics;
+import generated.jooq.tables.ProviderAvailability;
+import generated.jooq.tables.ProviderCategories;
+import generated.jooq.tables.ProviderMedia;
+import generated.jooq.tables.ProviderMessages;
+import generated.jooq.tables.ProviderRatings;
+import generated.jooq.tables.Referrals;
+import generated.jooq.tables.Regions;
+import generated.jooq.tables.SeoPages;
 import generated.jooq.tables.ServiceProviders;
+import generated.jooq.tables.SitemapUrls;
 import generated.jooq.tables.Trips;
 import generated.jooq.tables.Users;
 import generated.jooq.tables.Waypoints;
@@ -38,6 +57,11 @@ public class DefaultSchema extends SchemaImpl {
     public static final DefaultSchema DEFAULT_SCHEMA = new DefaultSchema();
 
     /**
+     * The table <code>admin_feature_flags</code>.
+     */
+    public final AdminFeatureFlags ADMIN_FEATURE_FLAGS = AdminFeatureFlags.ADMIN_FEATURE_FLAGS;
+
+    /**
      * The table <code>booking_requests</code>.
      */
     public final BookingRequests BOOKING_REQUESTS = BookingRequests.BOOKING_REQUESTS;
@@ -53,9 +77,49 @@ public class DefaultSchema extends SchemaImpl {
     public final Cancellations CANCELLATIONS = Cancellations.CANCELLATIONS;
 
     /**
+     * The table <code>cohort_retention</code>.
+     */
+    public final CohortRetention COHORT_RETENTION = CohortRetention.COHORT_RETENTION;
+
+    /**
+     * The table <code>dispute_evidence</code>.
+     */
+    public final DisputeEvidence DISPUTE_EVIDENCE = DisputeEvidence.DISPUTE_EVIDENCE;
+
+    /**
+     * The table <code>dispute_messages</code>.
+     */
+    public final DisputeMessages DISPUTE_MESSAGES = DisputeMessages.DISPUTE_MESSAGES;
+
+    /**
+     * The table <code>disputes</code>.
+     */
+    public final Disputes DISPUTES = Disputes.DISPUTES;
+
+    /**
+     * The table <code>funnel_metrics_daily</code>.
+     */
+    public final FunnelMetricsDaily FUNNEL_METRICS_DAILY = FunnelMetricsDaily.FUNNEL_METRICS_DAILY;
+
+    /**
      * The table <code>itineraries</code>.
      */
     public final Itineraries ITINERARIES = Itineraries.ITINERARIES;
+
+    /**
+     * The table <code>loyalty_transactions</code>.
+     */
+    public final LoyaltyTransactions LOYALTY_TRANSACTIONS = LoyaltyTransactions.LOYALTY_TRANSACTIONS;
+
+    /**
+     * The table <code>loyalty_wallets</code>.
+     */
+    public final LoyaltyWallets LOYALTY_WALLETS = LoyaltyWallets.LOYALTY_WALLETS;
+
+    /**
+     * The table <code>ltv_metrics</code>.
+     */
+    public final LtvMetrics LTV_METRICS = LtvMetrics.LTV_METRICS;
 
     /**
      * The table <code>places</code>.
@@ -68,9 +132,59 @@ public class DefaultSchema extends SchemaImpl {
     public final PlatformConfig PLATFORM_CONFIG = PlatformConfig.PLATFORM_CONFIG;
 
     /**
+     * The table <code>provider_analytics</code>.
+     */
+    public final ProviderAnalytics PROVIDER_ANALYTICS = ProviderAnalytics.PROVIDER_ANALYTICS;
+
+    /**
+     * The table <code>provider_availability</code>.
+     */
+    public final ProviderAvailability PROVIDER_AVAILABILITY = ProviderAvailability.PROVIDER_AVAILABILITY;
+
+    /**
+     * The table <code>provider_categories</code>.
+     */
+    public final ProviderCategories PROVIDER_CATEGORIES = ProviderCategories.PROVIDER_CATEGORIES;
+
+    /**
+     * The table <code>provider_media</code>.
+     */
+    public final ProviderMedia PROVIDER_MEDIA = ProviderMedia.PROVIDER_MEDIA;
+
+    /**
+     * The table <code>provider_messages</code>.
+     */
+    public final ProviderMessages PROVIDER_MESSAGES = ProviderMessages.PROVIDER_MESSAGES;
+
+    /**
+     * The table <code>provider_ratings</code>.
+     */
+    public final ProviderRatings PROVIDER_RATINGS = ProviderRatings.PROVIDER_RATINGS;
+
+    /**
+     * The table <code>referrals</code>.
+     */
+    public final Referrals REFERRALS = Referrals.REFERRALS;
+
+    /**
+     * The table <code>regions</code>.
+     */
+    public final Regions REGIONS = Regions.REGIONS;
+
+    /**
+     * The table <code>seo_pages</code>.
+     */
+    public final SeoPages SEO_PAGES = SeoPages.SEO_PAGES;
+
+    /**
      * The table <code>service_providers</code>.
      */
     public final ServiceProviders SERVICE_PROVIDERS = ServiceProviders.SERVICE_PROVIDERS;
+
+    /**
+     * The table <code>sitemap_urls</code>.
+     */
+    public final SitemapUrls SITEMAP_URLS = SitemapUrls.SITEMAP_URLS;
 
     /**
      * The table <code>trips</code>.
@@ -103,13 +217,32 @@ public class DefaultSchema extends SchemaImpl {
     @Override
     public final List<Table<?>> getTables() {
         return Arrays.asList(
+            AdminFeatureFlags.ADMIN_FEATURE_FLAGS,
             BookingRequests.BOOKING_REQUESTS,
             Bookings.BOOKINGS,
             Cancellations.CANCELLATIONS,
+            CohortRetention.COHORT_RETENTION,
+            DisputeEvidence.DISPUTE_EVIDENCE,
+            DisputeMessages.DISPUTE_MESSAGES,
+            Disputes.DISPUTES,
+            FunnelMetricsDaily.FUNNEL_METRICS_DAILY,
             Itineraries.ITINERARIES,
+            LoyaltyTransactions.LOYALTY_TRANSACTIONS,
+            LoyaltyWallets.LOYALTY_WALLETS,
+            LtvMetrics.LTV_METRICS,
             Places.PLACES,
             PlatformConfig.PLATFORM_CONFIG,
+            ProviderAnalytics.PROVIDER_ANALYTICS,
+            ProviderAvailability.PROVIDER_AVAILABILITY,
+            ProviderCategories.PROVIDER_CATEGORIES,
+            ProviderMedia.PROVIDER_MEDIA,
+            ProviderMessages.PROVIDER_MESSAGES,
+            ProviderRatings.PROVIDER_RATINGS,
+            Referrals.REFERRALS,
+            Regions.REGIONS,
+            SeoPages.SEO_PAGES,
             ServiceProviders.SERVICE_PROVIDERS,
+            SitemapUrls.SITEMAP_URLS,
             Trips.TRIPS,
             Users.USERS,
             Waypoints.WAYPOINTS

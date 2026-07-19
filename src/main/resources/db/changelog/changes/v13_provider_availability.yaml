@@ -1,0 +1,59 @@
+databaseChangeLog:
+  - changeSet:
+      id: v13-provider-availability
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: provider_availability
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: provider_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: date
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: start_time
+                  type: time
+              - column:
+                  name: end_time
+                  type: time
+              - column:
+                  name: is_available
+                  type: boolean
+                  defaultValueBoolean: true
+              - column:
+                  name: recurrence_rule
+                  type: varchar(255)
+              - column:
+                  name: created_at
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+        - createIndex:
+            tableName: provider_availability
+            indexName: idx_provider_availability_provider_date
+            columns:
+              - column:
+                  name: provider_id
+              - column:
+                  name: date
+        - addForeignKeyConstraint:
+            baseTableName: provider_availability
+            baseColumnNames: provider_id
+            constraintName: fk_provider_availability_provider
+            referencedTableName: service_providers
+            referencedColumnNames: id
+            onDelete: CASCADE

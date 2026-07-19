@@ -55,7 +55,7 @@ public class ServiceProviderRepository {
         .where(SERVICE_PROVIDERS.ACTIVE.isTrue())
         .and(SERVICE_PROVIDERS.KYC_STATUS.eq("APPROVED"))
         .and(SERVICE_PROVIDERS.REGION.eq(region))
-        .and(SERVICE_PROVIDERS.CATEGORY.eq(category))
+        .and(SERVICE_PROVIDERS.CATEGORIES.contains(new String[]{category}))
         .orderBy(SERVICE_PROVIDERS.ID.asc())
         .limit(JooqSupport.limit(pagination))
         .offset(JooqSupport.offset(pagination))
@@ -65,7 +65,7 @@ public class ServiceProviderRepository {
   public Optional<ServiceProvider> findClaimableSeedProvider(String region, String category) {
     return dsl.selectFrom(SERVICE_PROVIDERS)
         .where(SERVICE_PROVIDERS.REGION.eq(region))
-        .and(SERVICE_PROVIDERS.CATEGORY.eq(category))
+        .and(SERVICE_PROVIDERS.CATEGORIES.contains(new String[]{category}))
         .and(SERVICE_PROVIDERS.USER_ID.like("seed-user%"))
         .orderBy(SERVICE_PROVIDERS.ID.asc())
         .limit(1)
@@ -88,11 +88,18 @@ public class ServiceProviderRepository {
     var distance = JooqSupport.haversineKm(lat, lon, SERVICE_PROVIDERS.LATITUDE, SERVICE_PROVIDERS.LONGITUDE);
     return dsl.selectFrom(SERVICE_PROVIDERS)
         .where(SERVICE_PROVIDERS.ACTIVE.isTrue())
-        .and(SERVICE_PROVIDERS.CATEGORY.eq(category))
+        .and(SERVICE_PROVIDERS.CATEGORIES.contains(new String[]{category}))
         .and(distance.le(SERVICE_PROVIDERS.SERVICE_RADIUS_KM))
         .orderBy(SERVICE_PROVIDERS.BASE_PRICE.asc())
         .limit(JooqSupport.limit(pagination))
         .offset(JooqSupport.offset(pagination))
+        .fetch(RecordMappers::toServiceProvider);
+  }
+
+  public List<ServiceProvider> findAllApproved() {
+    return dsl.selectFrom(SERVICE_PROVIDERS)
+        .where(SERVICE_PROVIDERS.ACTIVE.isTrue())
+        .and(SERVICE_PROVIDERS.KYC_STATUS.eq("APPROVED"))
         .fetch(RecordMappers::toServiceProvider);
   }
 
@@ -101,7 +108,7 @@ public class ServiceProviderRepository {
       dsl.update(SERVICE_PROVIDERS)
           .set(SERVICE_PROVIDERS.USER_ID, provider.getUserId())
           .set(SERVICE_PROVIDERS.BUSINESS_NAME, provider.getBusinessName())
-          .set(SERVICE_PROVIDERS.CATEGORY, provider.getCategory())
+          .set(SERVICE_PROVIDERS.CATEGORIES, provider.getCategories() != null ? provider.getCategories().toArray(new String[0]) : new String[0])
           .set(SERVICE_PROVIDERS.REGION, provider.getRegion())
           .set(SERVICE_PROVIDERS.LATITUDE, provider.getLatitude())
           .set(SERVICE_PROVIDERS.LONGITUDE, provider.getLongitude())
@@ -112,6 +119,7 @@ public class ServiceProviderRepository {
               provider.getBasePrice() != null ? provider.getBasePrice() : BigDecimal.ZERO)
           .set(SERVICE_PROVIDERS.CAPACITY, provider.getCapacity())
           .set(SERVICE_PROVIDERS.ACTIVE, provider.isActive())
+          .set(SERVICE_PROVIDERS.ONBOARDING_STEP, provider.getOnboardingStep())
           .where(SERVICE_PROVIDERS.ID.eq(provider.getId()))
           .execute();
     } else {
@@ -119,7 +127,7 @@ public class ServiceProviderRepository {
       record.setId(provider.getId());
       record.setUserId(provider.getUserId());
       record.setBusinessName(provider.getBusinessName());
-      record.setCategory(provider.getCategory());
+      record.setCategories(provider.getCategories() != null ? provider.getCategories().toArray(new String[0]) : new String[0]);
       record.setRegion(provider.getRegion());
       record.setLatitude(provider.getLatitude());
       record.setLongitude(provider.getLongitude());
@@ -128,6 +136,7 @@ public class ServiceProviderRepository {
       record.setBasePrice(provider.getBasePrice() != null ? provider.getBasePrice() : BigDecimal.ZERO);
       record.setCapacity(provider.getCapacity());
       record.setActive(provider.isActive());
+      record.setOnboardingStep(provider.getOnboardingStep());
       record.insert();
     }
     return provider;

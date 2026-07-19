@@ -6,3 +6,9 @@ export async function listPlaces(region?: string) {
     : '';
   return apiFetch(`/api/places?${pageLimit(50)}${filter}`);
 }
+
+export async function listPlacesByRegions(regions: string[]) {
+  if (!regions.length) return { data: [] };
+  const filter = `&filter=${encodeURIComponent(JSON.stringify({ field: 'region', operator: 'in', value: regions }))}`;
+  return apiFetch(`/api/places?${pageLimit(200)}${filter}`);
+}

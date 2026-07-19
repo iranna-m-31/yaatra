@@ -1,0 +1,177 @@
+databaseChangeLog:
+  - changeSet:
+      id: v19-referral-loyalty
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: referrals
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: referrer_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: referee_id
+                  type: varchar(36)
+              - column:
+                  name: referral_code
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: status
+                  type: varchar(32)
+                  defaultValue: PENDING
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reward_credits
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: referee_first_booking_id
+                  type: varchar(36)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: completed_at
+                  type: timestamp with time zone
+        - createIndex:
+            tableName: referrals
+            indexName: idx_referrals_referrer
+            columns:
+              - column:
+                  name: referrer_id
+        - createIndex:
+            tableName: referrals
+            indexName: idx_referrals_referee
+            columns:
+              - column:
+                  name: referee_id
+        - createIndex:
+            tableName: referrals
+            indexName: idx_referrals_code
+            columns:
+              - column:
+                  name: referral_code
+
+  - changeSet:
+      id: v19-loyalty-wallet
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: loyalty_wallets
+            columns:
+              - column:
+                  name: user_id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: credits_balance
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: tier
+                  type: varchar(32)
+                  defaultValue: BRONZE
+              - column:
+                  name: lifetime_credits_earned
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: lifetime_credits_spent
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: total_bookings
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: loyalty_wallets
+            indexName: idx_loyalty_wallets_tier
+            columns:
+              - column:
+                  name: tier
+
+  - changeSet:
+      id: v19-loyalty-transactions
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: loyalty_transactions
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: type
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: amount
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: balance_after
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(255)
+              - column:
+                  name: reference_id
+                  type: varchar(36)
+              - column:
+                  name: reference_type
+                  type: varchar(32)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: loyalty_transactions
+            indexName: idx_loyalty_transactions_user
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: created_at

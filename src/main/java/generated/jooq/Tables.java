@@ -4,13 +4,32 @@
 package generated.jooq;
 
 
+import generated.jooq.tables.AdminFeatureFlags;
 import generated.jooq.tables.BookingRequests;
 import generated.jooq.tables.Bookings;
 import generated.jooq.tables.Cancellations;
+import generated.jooq.tables.CohortRetention;
+import generated.jooq.tables.DisputeEvidence;
+import generated.jooq.tables.DisputeMessages;
+import generated.jooq.tables.Disputes;
+import generated.jooq.tables.FunnelMetricsDaily;
 import generated.jooq.tables.Itineraries;
+import generated.jooq.tables.LoyaltyTransactions;
+import generated.jooq.tables.LoyaltyWallets;
+import generated.jooq.tables.LtvMetrics;
 import generated.jooq.tables.Places;
 import generated.jooq.tables.PlatformConfig;
+import generated.jooq.tables.ProviderAnalytics;
+import generated.jooq.tables.ProviderAvailability;
+import generated.jooq.tables.ProviderCategories;
+import generated.jooq.tables.ProviderMedia;
+import generated.jooq.tables.ProviderMessages;
+import generated.jooq.tables.ProviderRatings;
+import generated.jooq.tables.Referrals;
+import generated.jooq.tables.Regions;
+import generated.jooq.tables.SeoPages;
 import generated.jooq.tables.ServiceProviders;
+import generated.jooq.tables.SitemapUrls;
 import generated.jooq.tables.Trips;
 import generated.jooq.tables.Users;
 import generated.jooq.tables.Waypoints;
@@ -21,6 +40,11 @@ import generated.jooq.tables.Waypoints;
  */
 @SuppressWarnings({ "all", "unchecked", "rawtypes", "this-escape" })
 public class Tables {
+
+    /**
+     * The table <code>admin_feature_flags</code>.
+     */
+    public static final AdminFeatureFlags ADMIN_FEATURE_FLAGS = AdminFeatureFlags.ADMIN_FEATURE_FLAGS;
 
     /**
      * The table <code>booking_requests</code>.
@@ -38,9 +62,49 @@ public class Tables {
     public static final Cancellations CANCELLATIONS = Cancellations.CANCELLATIONS;
 
     /**
+     * The table <code>cohort_retention</code>.
+     */
+    public static final CohortRetention COHORT_RETENTION = CohortRetention.COHORT_RETENTION;
+
+    /**
+     * The table <code>dispute_evidence</code>.
+     */
+    public static final DisputeEvidence DISPUTE_EVIDENCE = DisputeEvidence.DISPUTE_EVIDENCE;
+
+    /**
+     * The table <code>dispute_messages</code>.
+     */
+    public static final DisputeMessages DISPUTE_MESSAGES = DisputeMessages.DISPUTE_MESSAGES;
+
+    /**
+     * The table <code>disputes</code>.
+     */
+    public static final Disputes DISPUTES = Disputes.DISPUTES;
+
+    /**
+     * The table <code>funnel_metrics_daily</code>.
+     */
+    public static final FunnelMetricsDaily FUNNEL_METRICS_DAILY = FunnelMetricsDaily.FUNNEL_METRICS_DAILY;
+
+    /**
      * The table <code>itineraries</code>.
      */
     public static final Itineraries ITINERARIES = Itineraries.ITINERARIES;
+
+    /**
+     * The table <code>loyalty_transactions</code>.
+     */
+    public static final LoyaltyTransactions LOYALTY_TRANSACTIONS = LoyaltyTransactions.LOYALTY_TRANSACTIONS;
+
+    /**
+     * The table <code>loyalty_wallets</code>.
+     */
+    public static final LoyaltyWallets LOYALTY_WALLETS = LoyaltyWallets.LOYALTY_WALLETS;
+
+    /**
+     * The table <code>ltv_metrics</code>.
+     */
+    public static final LtvMetrics LTV_METRICS = LtvMetrics.LTV_METRICS;
 
     /**
      * The table <code>places</code>.
@@ -53,9 +117,59 @@ public class Tables {
     public static final PlatformConfig PLATFORM_CONFIG = PlatformConfig.PLATFORM_CONFIG;
 
     /**
+     * The table <code>provider_analytics</code>.
+     */
+    public static final ProviderAnalytics PROVIDER_ANALYTICS = ProviderAnalytics.PROVIDER_ANALYTICS;
+
+    /**
+     * The table <code>provider_availability</code>.
+     */
+    public static final ProviderAvailability PROVIDER_AVAILABILITY = ProviderAvailability.PROVIDER_AVAILABILITY;
+
+    /**
+     * The table <code>provider_categories</code>.
+     */
+    public static final ProviderCategories PROVIDER_CATEGORIES = ProviderCategories.PROVIDER_CATEGORIES;
+
+    /**
+     * The table <code>provider_media</code>.
+     */
+    public static final ProviderMedia PROVIDER_MEDIA = ProviderMedia.PROVIDER_MEDIA;
+
+    /**
+     * The table <code>provider_messages</code>.
+     */
+    public static final ProviderMessages PROVIDER_MESSAGES = ProviderMessages.PROVIDER_MESSAGES;
+
+    /**
+     * The table <code>provider_ratings</code>.
+     */
+    public static final ProviderRatings PROVIDER_RATINGS = ProviderRatings.PROVIDER_RATINGS;
+
+    /**
+     * The table <code>referrals</code>.
+     */
+    public static final Referrals REFERRALS = Referrals.REFERRALS;
+
+    /**
+     * The table <code>regions</code>.
+     */
+    public static final Regions REGIONS = Regions.REGIONS;
+
+    /**
+     * The table <code>seo_pages</code>.
+     */
+    public static final SeoPages SEO_PAGES = SeoPages.SEO_PAGES;
+
+    /**
      * The table <code>service_providers</code>.
      */
     public static final ServiceProviders SERVICE_PROVIDERS = ServiceProviders.SERVICE_PROVIDERS;
+
+    /**
+     * The table <code>sitemap_urls</code>.
+     */
+    public static final SitemapUrls SITEMAP_URLS = SitemapUrls.SITEMAP_URLS;
 
     /**
      * The table <code>trips</code>.

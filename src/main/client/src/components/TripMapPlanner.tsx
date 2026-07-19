@@ -175,6 +175,72 @@ function ClusteredPlaceMarkers({
   return null;
 }
 
+function MapKeyboardNavigation({
+  stops,
+  onStopSelect,
+  onStopRemove,
+  onCloseLoop,
+  onClear
+}: {
+  stops: MapStop[];
+  onStopSelect: (index: number) => void;
+  onStopRemove: (index: number) => void;
+  onCloseLoop: () => void;
+  onClear: () => void;
+}) {
+  const map = useMap();
+
+  useEffect(() => {
+    const container = map.getContainer();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Only handle keys when map is focused
+      if (!container.contains(document.activeElement)) return;
+
+      switch (e.key) {
+        case 'ArrowRight':
+        case 'ArrowDown':
+          e.preventDefault();
+          if (stops.length > 0) {
+            onStopSelect((stops.indexOf(document.activeElement as unknown as MapStop) + 1) % stops.length);
+          }
+          break;
+        case 'ArrowLeft':
+        case 'ArrowUp':
+          e.preventDefault();
+          if (stops.length > 0) {
+            onStopSelect((stops.indexOf(document.activeElement as unknown as MapStop) - 1 + stops.length) % stops.length);
+          }
+          break;
+        case 'Enter':
+        case ' ':
+          e.preventDefault();
+          if (!isLoopClosed(stops) && stops.length >= 2) {
+            onCloseLoop();
+          }
+          break;
+        case 'Delete':
+        case 'Backspace':
+          e.preventDefault();
+          if (stops.length > 0) {
+            onStopRemove(stops.length - 1);
+          }
+          break;
+        case 'Escape':
+          e.preventDefault();
+          if (stops.length > 0) {
+            onClear();
+          }
+          break;
+      }
+    };
+
+    container.addEventListener('keydown', handleKeyDown);
+    return () => container.removeEventListener('keydown', handleKeyDown);
+  }, [map, stops, onStopSelect, onStopRemove, onCloseLoop, onClear]);
+
+  return null;
+}
+
 type Props = {
   places: MapPlace[];
   stops: MapStop[];
@@ -249,9 +315,11 @@ export default function TripMapPlanner({ places, stops, onStopsChange, mapView }
             borderRadius: 2,
             overflow: 'hidden',
             boxShadow: cardShadow,
-            position: 'relative'
+            position: 'relative',
+            outline: 'none'
           }}
           data-testid="trip-map"
+          tabIndex={0}
         >
           <MapContainer center={view.center} zoom={view.zoom} style={{ height: '100%', width: '100%' }}>
             <TileLayer
@@ -279,6 +347,13 @@ export default function TripMapPlanner({ places, stops, onStopsChange, mapView }
               </Marker>
             ))}
             {polyline.length > 1 && <Polyline positions={polyline} color={ROUTE_COLOR} weight={4} />}
+            <MapKeyboardNavigation
+              stops={stops}
+              onStopSelect={() => {}} // Stop selection via keyboard - could be enhanced
+              onStopRemove={removeStop}
+              onCloseLoop={returnToStart}
+              onClear={clearRoute}
+            />
           </MapContainer>
         </Box>
         <Box sx={{ ...glassPanelSx, minWidth: 280, maxWidth: 320, p: 2 }}>

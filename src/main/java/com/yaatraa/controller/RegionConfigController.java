@@ -71,7 +71,7 @@ class ProviderBrowseController {
                   Map<String, Object> m = new LinkedHashMap<>();
                   m.put("id", p.getId());
                   m.put("businessName", p.getBusinessName());
-                  m.put("category", p.getCategory());
+                  m.put("categories", p.getCategories());
                   m.put("region", p.getRegion());
                   return m;
                 })

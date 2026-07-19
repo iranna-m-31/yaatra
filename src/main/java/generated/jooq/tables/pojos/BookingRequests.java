@@ -25,6 +25,7 @@ public class BookingRequests implements Serializable {
     private final BigDecimal offeredPrice;
     private final OffsetDateTime slaDeadline;
     private final OffsetDateTime respondedAt;
+    private final OffsetDateTime createdAt;
 
     public BookingRequests(BookingRequests value) {
         this.id = value.id;
@@ -35,6 +36,7 @@ public class BookingRequests implements Serializable {
         this.offeredPrice = value.offeredPrice;
         this.slaDeadline = value.slaDeadline;
         this.respondedAt = value.respondedAt;
+        this.createdAt = value.createdAt;
     }
 
     public BookingRequests(
@@ -45,7 +47,8 @@ public class BookingRequests implements Serializable {
         String status,
         BigDecimal offeredPrice,
         OffsetDateTime slaDeadline,
-        OffsetDateTime respondedAt
+        OffsetDateTime respondedAt,
+        OffsetDateTime createdAt
     ) {
         this.id = id;
         this.bookingId = bookingId;
@@ -55,6 +58,7 @@ public class BookingRequests implements Serializable {
         this.offeredPrice = offeredPrice;
         this.slaDeadline = slaDeadline;
         this.respondedAt = respondedAt;
+        this.createdAt = createdAt;
     }
 
     /**
@@ -111,6 +115,13 @@ public class BookingRequests implements Serializable {
      */
     public OffsetDateTime getRespondedAt() {
         return this.respondedAt;
+    }
+
+    /**
+     * Getter for <code>booking_requests.created_at</code>.
+     */
+    public OffsetDateTime getCreatedAt() {
+        return this.createdAt;
     }
 
     @Override
@@ -170,6 +181,12 @@ public class BookingRequests implements Serializable {
         }
         else if (!this.respondedAt.equals(other.respondedAt))
             return false;
+        if (this.createdAt == null) {
+            if (other.createdAt != null)
+                return false;
+        }
+        else if (!this.createdAt.equals(other.createdAt))
+            return false;
         return true;
     }
 
@@ -185,6 +202,7 @@ public class BookingRequests implements Serializable {
         result = prime * result + ((this.offeredPrice == null) ? 0 : this.offeredPrice.hashCode());
         result = prime * result + ((this.slaDeadline == null) ? 0 : this.slaDeadline.hashCode());
         result = prime * result + ((this.respondedAt == null) ? 0 : this.respondedAt.hashCode());
+        result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         return result;
     }
 
@@ -200,6 +218,7 @@ public class BookingRequests implements Serializable {
         sb.append(", ").append(offeredPrice);
         sb.append(", ").append(slaDeadline);
         sb.append(", ").append(respondedAt);
+        sb.append(", ").append(createdAt);
 
         sb.append(")");
         return sb.toString();

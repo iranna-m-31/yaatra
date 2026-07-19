@@ -1,6 +1,7 @@
 package com.yaatraa.model;
 
 import java.math.BigDecimal;
+import java.util.Set;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,7 +15,6 @@ public class ServiceProvider {
   private String id;
   private String userId;
   private String businessName;
-  private String category;
   private String region;
   private Double latitude;
   private Double longitude;
@@ -23,4 +23,6 @@ public class ServiceProvider {
   private BigDecimal basePrice;
   private Integer capacity;
   private boolean active;
+  private Set<String> categories;
+  private int onboardingStep;
 }

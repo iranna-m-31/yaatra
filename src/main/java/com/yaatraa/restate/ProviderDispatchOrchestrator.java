@@ -73,12 +73,15 @@ public class ProviderDispatchOrchestrator {
                 "No providers for region " + trip.getDestinationRegion());
           }
           for (ServiceProvider provider : providers) {
+            String category = provider.getCategories() != null && !provider.getCategories().isEmpty()
+                ? provider.getCategories().iterator().next()
+                : "STAY";
             BookingRequest request =
                 BookingRequest.builder()
                     .id(UUID.randomUUID().toString())
                     .bookingId(bookingId)
                     .providerId(provider.getId())
-                    .category(provider.getCategory())
+                    .category(category)
                     .status("PENDING")
                     .offeredPrice(provider.getBasePrice())
                     .slaDeadline(Instant.now().plus(SLA))

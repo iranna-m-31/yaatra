@@ -1,0 +1,245 @@
+databaseChangeLog:
+  - changeSet:
+      id: v17-admin-analytics
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: admin_analytics_events
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: event_type
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: varchar(36)
+              - column:
+                  name: session_id
+                  type: varchar(64)
+              - column:
+                  name: properties
+                  type: jsonb
+              - column:
+                  name: timestamp
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: admin_analytics_events
+            indexName: idx_admin_events_type_time
+            columns:
+              - column:
+                  name: event_type
+              - column:
+                  name: timestamp
+        - createIndex:
+            tableName: admin_analytics_events
+            indexName: idx_admin_events_user_time
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: timestamp
+
+  - changeSet:
+      id: v17-funnel-metrics
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: funnel_metrics_daily
+            columns:
+              - column:
+                  name: date
+                  type: date
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_funnel_metrics_daily
+                    nullable: false
+              - column:
+                  name: stage
+                  type: varchar(32)
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_funnel_metrics_daily
+                    nullable: false
+              - column:
+                  name: region
+                  type: varchar(64)
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_funnel_metrics_daily
+                    nullable: false
+              - column:
+                  name: count
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: created_at
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+        - createIndex:
+            tableName: funnel_metrics_daily
+            indexName: idx_funnel_date_region
+            columns:
+              - column:
+                  name: date
+              - column:
+                  name: region
+
+  - changeSet:
+      id: v17-cohort-retention
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: cohort_retention
+            columns:
+              - column:
+                  name: cohort_month
+                  type: date
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_cohort_retention
+                    nullable: false
+              - column:
+                  name: period_number
+                  type: integer
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_cohort_retention
+                    nullable: false
+              - column:
+                  name: region
+                  type: varchar(64)
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_cohort_retention
+                    nullable: false
+              - column:
+                  name: total_users
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: active_users
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: created_at
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+        - createIndex:
+            tableName: cohort_retention
+            indexName: idx_cohort_month_region
+            columns:
+              - column:
+                  name: cohort_month
+              - column:
+                  name: region
+
+  - changeSet:
+      id: v17-ltv-metrics
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: ltv_metrics
+            columns:
+              - column:
+                  name: provider_id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: total_bookings
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: completed_bookings
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: total_revenue
+                  type: "numeric(12,2)"
+                  defaultValue: 0
+              - column:
+                  name: avg_booking_value
+                  type: "numeric(12,2)"
+                  defaultValue: 0
+              - column:
+                  name: avg_rating
+                  type: "numeric(3,2)"
+              - column:
+                  name: lifetime_days
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: last_booking_date
+                  type: date
+              - column:
+                  name: updated_at
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+        - createIndex:
+            tableName: ltv_metrics
+            indexName: idx_ltv_provider
+            columns:
+              - column:
+                  name: provider_id
+
+  - changeSet:
+      id: v17-feature-flags
+      author: yaatraa
+      changes:
+        - createTable:
+            tableName: admin_feature_flags
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: flag_key
+                  type: varchar(128)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: description
+                  type: varchar(512)
+              - column:
+                  name: enabled
+                  type: boolean
+                  defaultValue: false
+              - column:
+                  name: rollout_percentage
+                  type: integer
+                  defaultValue: 0
+              - column:
+                  name: target_roles
+                  type: varchar(255)
+              - column:
+                  name: target_regions
+                  type: varchar(255)
+              - column:
+                  name: created_at
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: "timestamp with time zone"
+                  defaultValueComputed: CURRENT_TIMESTAMP
+        - createIndex:
+            tableName: admin_feature_flags
+            indexName: idx_feature_flags_key
+            columns:
+              - column:
+                  name: flag_key

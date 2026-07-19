@@ -7,6 +7,7 @@ package generated.jooq.tables.records;
 import generated.jooq.tables.Places;
 
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 
 import org.jooq.Record1;
 import org.jooq.impl.UpdatableRecordImpl;
@@ -215,6 +216,66 @@ public class PlacesRecord extends UpdatableRecordImpl<PlacesRecord> {
         return (String) get(12);
     }
 
+    /**
+     * Setter for <code>places.source</code>.
+     */
+    public PlacesRecord setSource(String value) {
+        set(13, value);
+        return this;
+    }
+
+    /**
+     * Getter for <code>places.source</code>.
+     */
+    public String getSource() {
+        return (String) get(13);
+    }
+
+    /**
+     * Setter for <code>places.last_synced_at</code>.
+     */
+    public PlacesRecord setLastSyncedAt(OffsetDateTime value) {
+        set(14, value);
+        return this;
+    }
+
+    /**
+     * Getter for <code>places.last_synced_at</code>.
+     */
+    public OffsetDateTime getLastSyncedAt() {
+        return (OffsetDateTime) get(14);
+    }
+
+    /**
+     * Setter for <code>places.deprecated</code>.
+     */
+    public PlacesRecord setDeprecated(Boolean value) {
+        set(15, value);
+        return this;
+    }
+
+    /**
+     * Getter for <code>places.deprecated</code>.
+     */
+    public Boolean getDeprecated() {
+        return (Boolean) get(15);
+    }
+
+    /**
+     * Setter for <code>places.sync_status</code>.
+     */
+    public PlacesRecord setSyncStatus(String value) {
+        set(16, value);
+        return this;
+    }
+
+    /**
+     * Getter for <code>places.sync_status</code>.
+     */
+    public String getSyncStatus() {
+        return (String) get(16);
+    }
+
     // -------------------------------------------------------------------------
     // Primary key information
     // -------------------------------------------------------------------------
@@ -238,7 +299,7 @@ public class PlacesRecord extends UpdatableRecordImpl<PlacesRecord> {
     /**
      * Create a detached, initialised PlacesRecord
      */
-    public PlacesRecord(String id, String name, String category, String region, Double latitude, Double longitude, BigDecimal entryFee, Integer popularityScore, String description, Boolean ticketRequired, String ticketAuthority, String ticketBookingUrl, String ticketAvailability) {
+    public PlacesRecord(String id, String name, String category, String region, Double latitude, Double longitude, BigDecimal entryFee, Integer popularityScore, String description, Boolean ticketRequired, String ticketAuthority, String ticketBookingUrl, String ticketAvailability, String source, OffsetDateTime lastSyncedAt, Boolean deprecated, String syncStatus) {
         super(Places.PLACES);
 
         setId(id);
@@ -254,6 +315,10 @@ public class PlacesRecord extends UpdatableRecordImpl<PlacesRecord> {
         setTicketAuthority(ticketAuthority);
         setTicketBookingUrl(ticketBookingUrl);
         setTicketAvailability(ticketAvailability);
+        setSource(source);
+        setLastSyncedAt(lastSyncedAt);
+        setDeprecated(deprecated);
+        setSyncStatus(syncStatus);
         resetTouchedOnNotNull();
     }
 
@@ -277,6 +342,10 @@ public class PlacesRecord extends UpdatableRecordImpl<PlacesRecord> {
             setTicketAuthority(value.getTicketAuthority());
             setTicketBookingUrl(value.getTicketBookingUrl());
             setTicketAvailability(value.getTicketAvailability());
+            setSource(value.getSource());
+            setLastSyncedAt(value.getLastSyncedAt());
+            setDeprecated(value.getDeprecated());
+            setSyncStatus(value.getSyncStatus());
             resetTouchedOnNotNull();
         }
     }
